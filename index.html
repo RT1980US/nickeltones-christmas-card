@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <link rel="preload" href="homecoming.jpg" as="image" />
+  <title>A Musical Christmas Card from The Nickeltones</title>
+
+  <!-- Open Graph / Social Media Preview (Facebook Messenger, WhatsApp, X) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="🎄 Someone sent you a musical Christmas card" />
+  <meta property="og:description" content="Tap to open your card, hear a Christmas song from The Nickeltones and send one to someone you love." />
+  <meta property="og:image" content="https://rt1980us.github.io/nickeltones-christmas-card/preview.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="A musical Christmas card for you, from The Nickeltones." />
+  <meta name="theme-color" content="#092c22" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="🎄 Someone sent you a musical Christmas card" />
+  <meta name="twitter:description" content="Tap to open your card and hear a Christmas song from The Nickeltones." />
+  <meta name="twitter:image" content="https://rt1980us.github.io/nickeltones-christmas-card/preview.jpg" />
+
+  <!-- Vintage 1950s Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lobster+Two:ital,wght@1,700&family=Lora:ital,wght@0,500;0,600;0,700;1,500;1,700&display=swap" rel="stylesheet" />
+
+  <style>
+:root{--ink:#143e32;--red:#941827;--gilt:#ba8434;--paper:#fff8e6;--serif:'Lora',Georgia,serif;--script:'Lobster Two',Georgia,serif;--pad:clamp(14px,4vw,36px);color-scheme:light}
+*{box-sizing:border-box}
+html{background:#041f16;-webkit-text-size-adjust:100%}
+html.large{font-size:125%}
+body{margin:0;color:var(--ink);font:1.25rem/1.48 Arial,Helvetica,sans-serif;overflow-wrap:anywhere;text-align:center}
+body:before{content:"";position:fixed;inset:0;background:#041e13 url(evergreen.webp) center/100% 100% no-repeat;pointer-events:none}
+[hidden]{display:none!important}
+#snow-canvas,#spark-layer{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden}
+#spark-layer{z-index:10}
+.spark{position:absolute;border-radius:50%;box-shadow:0 0 8px #f7c347;animation:fly 1.15s forwards}
+@keyframes fly{to{transform:translate(var(--dx),var(--dy)) scale(.25);opacity:0}}
+p,h1,h2,h3{margin:0;text-wrap:pretty}
+h1,h2,h3{font-family:var(--serif);line-height:1.2;text-wrap:balance}
+button,input,textarea,select{font:inherit;color:inherit}
+button,a,summary{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:#d4a04555}
+button,a{font-weight:bold;line-height:1.25;min-height:56px;display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:13px 15px;border:0;text-decoration:none;border-radius:12px;transition:filter .15s,box-shadow .15s}
+button{background:none}
+a{color:inherit}
+:is(a,button):active{filter:brightness(.88)}
+:focus-visible{outline:4px solid #0273db;outline-offset:3px;box-shadow:0 0 0 7px white}
+svg{display:block;flex-shrink:0;pointer-events:none}
+.ico{width:1.2em;height:1.2em}
+.stage{position:relative;margin:auto;display:flex;flex-direction:column;justify-content:center;min-height:100vh;min-height:100svh;width:min(94%,690px);padding:10px 0 max(22px,env(safe-area-inset-bottom))}
+.mast{display:flex;align-items:center;justify-content:space-between;color:#fff4d7;gap:8px;margin:0 1px 14px}
+.brand{font:700 1.25rem/1.15 var(--serif);display:flex;align-items:center;gap:10px;text-align:start;text-shadow:0 2px 6px #000}
+.record{width:43px;height:43px;color:#ffdc91}
+#resize{flex:none;color:#fff8e8;background:#0b3027e6;border:1px solid #debd77;min-height:52px;padding:8px 14px;font-size:1.125rem;border-radius:28px;gap:7px}
+#resize[aria-pressed=true]{color:#102d23;background:#ffe9ad}
+#resize b{font:700 1.45rem Georgia}
+#envelope-view{border-radius:11px;padding:7px;background:repeating-linear-gradient(130deg,#a62a2c 0 15px,#fdf3d7 15px 25px,#215064 25px 40px,#fdf3d7 40px 50px);box-shadow:0 20px 70px #000a,0 0 0 2px #f1dfb8}
+.paper{border:6px solid var(--paper);outline:1px solid #cda261;position:relative;border-radius:5px;background:radial-gradient(ellipse at 50% 30%,#fffdf3 20%,#fff5de 83%,#f4e3bf)}
+.art{display:block;width:100%;height:auto;aspect-ratio:2/1;border-bottom:2px solid #b78a43}
+.front{position:relative;padding:0 12px clamp(18px,3vh,32px)}
+.front:before{content:'';position:absolute;inset:0;background:linear-gradient(to top right,transparent 49%,#d1ae704a 49.6%,#c9974e73 50%,transparent 50.6%) left bottom/24% 30% no-repeat,linear-gradient(to top left,transparent 49%,#d1ae704a 49.6%,#c9974e73 50%,transparent 50.6%) right bottom/24% 30% no-repeat;pointer-events:none}
+.seal-row{position:relative;display:flex;align-items:center;justify-content:center;margin-top:-38px;gap:15px}
+.seal{width:78px;height:78px;background:radial-gradient(ellipse at 40% 40%,#ce3c37,#9b151f 57%,#ee6d4d 62%,#8c1017 68%,#5a100d);box-shadow:inset 1px 2px 2px #ff8e69,inset -2px -3px 4px #640813,1px 4px 6px #55240766;transform:rotate(-8deg);border-radius:48% 52% 47% 54%/50% 45% 55% 49%;padding:0;font:italic 700 30px Georgia;color:#ffdda0;text-shadow:0 2px 1px #510909;letter-spacing:-3px}
+.seal:after{content:'';position:absolute;inset:10px;border:1px solid #eb9f67;border-radius:50%;box-shadow:0 1px 2px #6009}
+.cover-title,.wish{font:italic 700 clamp(2.6rem,10.7vw,5.1rem)/1.1 var(--script);color:var(--red);margin:2px 0 10px;letter-spacing:-.025em}
+#env-title{font:600 clamp(1.35rem,4vw,1.8rem)/1.3 var(--serif)}
+#env-from{font:italic 500 1.35rem/1.4 var(--serif);margin:4px 0 21px}
+.open,.primary,#native-share{border-radius:40px;color:white;background:linear-gradient(#b52230,#891023);border:2px solid #801822;box-shadow:inset 0 0 0 1px #ffc47e,0 3px 0 #5f1016,0 7px 13px #78171030}
+.open{font-size:1.4rem;min-height:66px;max-width:100%;width:min(100%,360px);padding:14px;position:relative}
+.open .ico{color:#ffe09f}
+.hint{display:flex;justify-content:center;align-items:center;gap:8px;font-size:1.125rem;margin-top:18px}
+#card-view{display:none;box-shadow:0 14px 60px #0008;border:3px double #f5cf7a;border-radius:12px;background:var(--paper);overflow:hidden}
+#card-view.is-open{animation:appear .55s ease-out}
+@keyframes appear{from{transform:translateY(15px);opacity:.2}}
+.letter{padding:18px var(--pad) 24px;background:linear-gradient(#f7e9c9,#fffaed 25%,#fff6df);border-bottom:4px double #ab742c}
+.ornament{display:flex;align-items:center;justify-content:center;gap:13px;color:var(--red);margin-bottom:6px}
+.ornament:before,.ornament:after{content:'';height:1px;background:#b18035;width:20%}
+.wish{font-size:clamp(2.5rem,9vw,4rem)}
+#card-message{font:500 1.4rem/1.52 var(--serif);max-width:36ch;margin:12px auto;text-wrap:balance}
+#card-signature{font:italic 700 1.5rem/1.3 var(--serif);color:var(--red);margin:14px 0 20px}
+.send-jump{background:#10503c;color:white;border-radius:32px;padding:13px 22px}
+.music{background:radial-gradient(ellipse at top,#902538,#5e101d 65%,#430d18);color:#fff7e2;padding:18px var(--pad) 22px}
+.bulbs{height:13px;margin:0 auto 16px;background:radial-gradient(circle,#fffbd7 0 2px,#ffdb8d 3px,#d5912e 4px,transparent 6px) center/28px 13px;filter:drop-shadow(0 0 4px #ed9e3e)}
+h2{font-size:clamp(1.8rem,5vw,2.4rem)}
+.music h2 span{display:block;font:italic 700 1.65rem var(--script);color:#ffe39c;margin-bottom:3px}
+.now-playing-bar{scroll-margin:10px;margin-top:16px;background:#1a2c26;border:2px solid #e6b96b;border-bottom:0;border-radius:12px 12px 0 0;padding:12px;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:bold}
+.video-shell{background:#111;aspect-ratio:16/9;min-height:0;border:2px solid #e6b96b;position:relative}
+iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.music p,.postcard-sub,details,.small{font-size:1.125rem;margin:10px 0}
+.yt-direct-link{text-decoration:underline;text-underline-offset:5px;padding:8px}
+.track-list,.yt-cta-stack,.share-grid{display:grid;gap:12px;margin:14px 0 0}
+.track-btn{background:var(--paper);color:#17372e;text-align:start;border:2px solid #ebbb72;min-height:70px;padding:12px;gap:12px}
+.track-btn.is-active{background:#ffdf92;border-color:#fff1b7}
+.track-code{background:#173c31;color:#fff5da;padding:7px;border-radius:6px;font-weight:bold;font-family:Georgia}
+.track-info{flex:1}
+.track-pill{font-size:1.125rem;color:#811321}
+.yt-playlist-btn,.yt-music-btn,.share-btn,.preview-card-btn,details button{width:100%}
+.yt-playlist-btn{background:#ffdf94;color:#3b2013}
+.yt-music-btn{border:2px solid #ffdc92;color:#fff8e6}
+summary{padding:14px 0;text-decoration:underline}
+details button{margin:5px 0;background:#fff2d6;color:#571720}
+#send{padding:26px var(--pad);scroll-margin-top:8px;border-top:4px double #b88942}
+#send h2{color:var(--red)}
+.field-group{margin:18px auto;text-align:start}
+label{display:block;font-weight:bold;margin-bottom:6px}
+input,select,textarea{width:100%;min-height:58px;background:white;border:2px solid #557565;border-radius:9px;padding:12px;color:#102e24;font-size:1.3rem;user-select:text;-webkit-user-select:text}
+input::placeholder{color:#666}
+.live-preview-box{margin:20px auto;background:#f8eaca;border:1px solid #bc9150;border-radius:8px;padding:16px;font:600 1.35rem/1.5 var(--serif);white-space:pre-line}
+.preview-card-btn,.share-copy{color:#153e32;background:#fffdfa;border:2px solid #1f5744}
+.share-whatsapp{background:#09623e;color:white}
+.share-facebook{background:#174a91;color:white}
+#native-share{border-radius:12px}
+.challenge{background:#103c31;color:#fff5d5;padding:28px var(--pad)}
+.challenge p{margin:12px auto 20px;max-width:35ch}
+.challenge a{border:1px solid #fbd484;color:#fff9dd}
+footer{padding:14px;color:#183d31}
+footer button{text-decoration:underline}
+.print{font-size:1.125rem}
+#toast{position:fixed;z-index:22;left:50%;bottom:22px;transform:translateX(-50%);background:#143c30;color:#fff;border:2px solid #ffe4a0;padding:12px 18px;border-radius:12px;pointer-events:none;opacity:0;width:min(94%,440px)}
+#toast.show{opacity:1}
+#link-help[hidden],#link-share[hidden]{display:none}
+    #link-help{position:fixed;inset:0;z-index:150;background:#071611b8;display:flex;align-items:center;justify-content:center;padding:12px}
+    #link-help>div{max-width:440px;width:100%;max-height:90vh;overflow:auto;background:#fff8e5;color:#173c31;border:3px solid #c99e45;border-radius:20px;padding:18px;text-align:center}
+    #link-help h2{margin:0;font:700 25px Georgia,serif}
+    #link-help p{margin:10px 0}
+    #link-help textarea{width:100%;font-size:18px;user-select:text;-webkit-user-select:text;border:1px solid #84622d;border-radius:8px;padding:8px}
+    #link-help a,#link-help button{margin-top:8px;font-size:18px;min-height:52px;cursor:pointer;touch-action:manipulation}
+    #link-close{background:transparent;text-decoration:underline;border:0;color:#173c31}
+    @media(hover:none){main a:hover,main button:hover{transform:none;filter:none}}
+
+@media(min-width:740px) and (max-height:850px){.stage{width:min(90%,590px)}.front{padding-bottom:18px}.cover-title{font-size:4rem}.seal{width:64px;height:64px;font-size:26px}.seal-row{margin-top:-32px}.hint{margin-top:13px}.mast{margin-bottom:10px}#env-from{margin-bottom:15px}}
+@media(max-width:740px){
+body:before{background-size:100% 100%}
+.stage{width:93%}.brand{font-size:1.125rem;max-width:185px;gap:7px}.record{width:36px;height:36px}
+#resize{padding:7px 12px}.mast{padding:0 3px;background:linear-gradient(90deg,transparent,#06271988,transparent)}
+#envelope-view{padding:5px}.paper{border-width:4px}.seal{width:62px;height:62px;font-size:24px}.seal:after{inset:8px}.seal-row{margin-top:-31px}
+.cover-title{font-size:clamp(2.4rem,10.6vw,4.4rem);margin:8px 0 12px}.front{padding:0 12px 24px}
+.open{font-size:1.28rem;min-height:62px;gap:9px}
+.track-btn{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px}.track-code{grid-row:1/3}.track-pill{grid-column:2}
+.hint{font-size:1.125rem}.music{padding-inline:12px}
+}
+@media(max-width:430px){.brand{font-size:1.125rem;max-width:152px}#resize{max-width:47%;flex:0 1 auto;padding-inline:10px}.stage{padding-block:20px}.mast{margin-bottom:20px}.record{width:32px;height:32px}}
+@media(max-width:350px){.record{display:none}.brand{max-width:120px}.front{padding-inline:6px}.cover-title{font-size:2.1rem}}
+.large .cover-title{font-size:clamp(2.7rem,11vw,4.8rem)}
+.large .track-btn{display:flex;flex-direction:column;text-align:center}
+.large .brand{max-width:50%}
+.large .mast{flex-wrap:wrap}
+.large .record{display:none}
+@media(hover:hover){button:hover,a:hover{filter:brightness(1.09)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+@media(max-aspect-ratio:4/5){
+ body:before{inset:auto;top:50%;left:50%;width:100svh;height:100vw;transform:translate(-50%,-50%) rotate(90deg)}
+}
+#resize b{white-space:nowrap;overflow-wrap:normal}
+.mast{background:none}
+@media(max-width:560px){
+ .brand .extended{display:none}
+ .brand{font:italic 700 1.7rem var(--script);max-width:45%;gap:7px}
+ .mast{padding:0 2px;gap:4px}
+ #resize{max-width:57%;background:#092c22;padding:7px 10px;overflow-wrap:normal}
+ .record{display:block}
+ .large #resize{font-size:1.125rem;padding:5px 8px;line-height:1.05}
+ .large .brand{font-size:1.4rem}
+ .large #resize b{display:none}
+ .large .open{padding:12px 8px}
+ .large .track-btn{gap:7px}
+ .large input,.large select{font-size:1.125rem;padding:9px}
+}
+@media(max-width:360px){.brand{font-size:1.55rem}#resize b{display:none}.record{width:26px;height:26px}.open{font-size:1.2rem}}
+.stamp-cluster{display:flex;align-items:center;justify-content:center;margin:0 auto 15px}
+.stamp-svg{width:71px;transform:rotate(6deg)}
+.postmark-svg{width:128px;margin-right:-18px;position:relative;z-index:1;transform:rotate(-8deg)}
+:is(#send-title,#card-headline):focus{outline:none;box-shadow:none}
+#send p{margin-block:10px}
+#link-help h2{font-size:1.5rem}
+#link-help textarea,#link-help button,#link-help a{font-size:1.125rem}
+@media(max-width:460px){.track-list,.share-grid,.yt-cta-stack{grid-template-columns:minmax(0,1fr)}}
+.langbar{display:flex;justify-content:center;margin:-4px 0 14px}
+#lang-btn{color:#fff8e8;background:#0b3027e6;border:1px solid #debd77;min-height:52px;padding:8px 18px;font-size:1.125rem;border-radius:28px;gap:9px}
+#lang-btn b{font-size:1em}
+#lang-dlg{position:fixed;inset:0;z-index:160;background:#071611c4;display:flex;align-items:center;justify-content:center;padding:12px}
+#lang-dlg>div{max-width:440px;width:100%;max-height:90vh;overflow:auto;background:#fff8e5;color:#173c31;border:3px solid #c99e45;border-radius:20px;padding:16px;text-align:center}
+#lang-dlg h2{font-size:1.5rem;margin:0 0 12px;display:flex;align-items:center;justify-content:center;gap:10px}
+.lang-list{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.lang-opt{min-height:56px;background:#fffdfa;border:2px solid #1f5744;color:#153e32;font-size:1.125rem;border-radius:12px;padding:8px}
+.lang-opt.on{background:#ffdf92;border-color:#ba8434}
+#lang-close{margin-top:12px;background:transparent;text-decoration:underline;color:#173c31;font-size:1.125rem}
+@media(max-width:340px){.lang-list{grid-template-columns:1fr}}
+html.nolatin *{font-style:normal!important;letter-spacing:normal!important}
+.yt-sub-btn{background:#c4161c;color:#fff;border:2px solid #ffd2d2;width:100%}
+#card-note{font:italic 600 1.35rem/1.5 var(--serif);max-width:34ch;margin:4px auto 10px;color:#4a2a14}
+#back-btn{display:flex;margin:10px auto 0;width:fit-content;max-width:100%}
+#again-btn{margin-top:4px}
+textarea#input-msg{resize:none;min-height:96px;line-height:1.4}
+#rest-view{border:3px double #f5cf7a;border-radius:12px;box-shadow:0 14px 60px #0008;padding-block:28px}
+</style>
+</head><body>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs>
+<symbol id="note" viewBox="0 0 24 24"><path fill="currentColor" d="M9 4 22 1v15a4.5 3.5 -20 1 1-2-3V6L11 8v11a4.5 3.5 -20 1 1-2-3Z"/></symbol>
+<symbol id="speaker" viewBox="0 0 24 24"><path fill="currentColor" d="M2 9h4l6-5v16l-6-5H2z"/><path d="M15 8q4 4 0 8m3-11q7 7 0 14" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="mail" viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"><rect x="2" y="5" width="20" height="15" rx="2"/><path d="m3 7 9 7 9-7"/></g></symbol>
+<symbol id="globe" viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c3 3 3 16 0 19M12 2.5c-3 3-3 16 0 19"/></g></symbol>
+</defs></svg>
+<canvas id="snow-canvas" aria-hidden="true"></canvas><div id="spark-layer" aria-hidden="true"></div>
+<main class="stage">
+<header class="mast">
+<div class="brand"><svg class="record" viewBox="0 0 48 48" aria-hidden="true"><g fill="#071b13" stroke="currentColor" stroke-width="1.7"><circle cx="24" cy="24" r="22"/><path d="M7 24A17 17 0 0 1 24 7M11 24A13 13 0 0 1 24 11M41 24A17 17 0 0 1 24 41M37 24A13 13 0 0 1 24 37"/><circle cx="24" cy="24" r="8" fill="currentColor"/></g><circle cx="24" cy="24" r="2" fill="#33121c"/></svg><span>Vylero<span class="extended"> Vintage Records</span></span></div>
+<button id="resize" type="button" aria-pressed="false"><b aria-hidden="true">A+</b><span>Larger text</span></button>
+</header>
+<div class="langbar"><button id="lang-btn" type="button" aria-haspopup="dialog" data-ia="langAria" aria-label="Language"><svg class="ico" aria-hidden="true"><use href="#globe"/></svg><span id="lang-name" lang="en">English</span><b aria-hidden="true">▾</b></button></div>
+<section id="envelope-view" aria-label="Your musical Christmas card">
+<div class="paper">
+<img class="art" src="homecoming.jpg" width="1774" height="887" fetchpriority="high" alt="A red 1950s station wagon brings a Christmas tree home through the snow."/>
+<div class="front">
+<div class="seal-row"><button type="button" class="seal" aria-label="Open your card with the wax seal" data-ia="seal" onclick="openCard(event)">TN</button></div>
+<h1 class="cover-title" data-i="greet">Merry Christmas!</h1>
+<p id="env-title">A musical card for you</p>
+<p id="env-from">From The Nickeltones</p>
+<button type="button" class="open" onclick="openCard(event)"><svg class="ico" aria-hidden="true"><use href="#note"/></svg><span data-i="open">Open &amp; Play Music</span></button>
+<p class="hint"><svg class="ico" aria-hidden="true"><use href="#speaker"/></svg><span data-i="hint">Turn up the sound</span></p>
+</div></div></section>
+<section id="card-view" aria-label="Inside your Christmas card">
+<div class="letter">
+<div class="ornament" aria-hidden="true">✦ ♥ ✦</div>
+<h1 id="card-headline" tabindex="-1" class="wish">Merry Christmas!</h1>
+<p id="card-message"></p>
+<p id="card-note" hidden></p>
+<p id="card-signature"></p>
+<button type="button" class="send-jump" onclick="goSend()"><svg class="ico" aria-hidden="true"><use href="#mail"/></svg><span id="jump-label">Send a card to someone</span></button>
+<button type="button" id="back-btn" class="send-jump" hidden><svg class="ico" aria-hidden="true"><use href="#mail"/></svg><span id="back-label"></span></button>
+</div>
+<section class="music" aria-label="Music player">
+<div class="bulbs" aria-hidden="true"></div>
+<h2><span>The Nickeltones</span><bdi data-i="jukebox">Christmas Jukebox</bdi></h2>
+<p data-i="musicHint">If the music doesn’t start, tap play on the video.</p>
+<div class="now-playing-bar" aria-live="polite"><svg class="ico" aria-hidden="true"><use href="#note"/></svg><span id="now-playing-title">My Christmas Baby</span></div>
+<div class="video-shell">
+                <iframe
+                  id="yt-player"
+                  title="The Nickeltones Christmas Video Player"
+                  src=""
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowfullscreen
+                ></iframe>
+              </div>
+
+              <div class="yt-direct-wrap">
+                <a
+                  id="yt-direct-link"
+                  class="yt-direct-link"
+                  href="https://www.youtube.com/watch?v=aUI5zl3nXWE"
+                  target="_top"
+                  rel="noopener noreferrer"
+                >
+                  Watch on YouTube
+                </a>
+              </div>
+
+              <!-- Track Selector Buttons (A1, A2, A3) -->
+              <div id="track-list" class="track-list" role="group" aria-label="Christmas Song Selection"></div>
+
+              <!-- YouTube Traffic Buttons -->
+              <div class="yt-cta-stack">
+                <a id="btn-sub" class="yt-sub-btn" href="#" target="_top" rel="noopener noreferrer" data-i="sub" hidden>Subscribe to The Nickeltones</a>
+                <a
+                  id="btn-yt-playlist" data-i="plBtn"
+                  class="yt-playlist-btn"
+                  href="https://www.youtube.com/playlist?list=PLR7-7epkp030"
+                  target="_top"
+                  rel="noopener noreferrer"
+                >
+                  Full Playlist on YouTube
+                </a>
+                <a
+                  id="btn-yt-music" data-i="ytm"
+                  class="yt-music-btn"
+                  href="https://music.youtube.com/playlist?list=OLAK5uy_nr-uvHFugyuDMgN0ROC3qlz3ncAB_VpHM"
+                  target="_top"
+                  rel="noopener noreferrer"
+                >
+                  Album on YouTube Music
+                </a>
+                <details >
+                  <summary data-i="notOpen">Links not opening?</summary>
+                  <button type="button" class="share-btn share-copy" data-link="yt-direct-link" data-i="getSel">Get Selected Link</button>
+                  <button type="button" class="share-btn share-copy" style="margin-top:8px" data-link="btn-yt-playlist" data-i="getPl">Get Playlist Link</button>
+                  <button type="button" class="share-btn share-copy" style="margin-top:8px" data-link="btn-yt-music" data-i="getAl">Get Album Link</button>
+                </details>
+</div></section>
+<section id="send" aria-label="Personalize and send">
+<div class="stamp-cluster" aria-hidden="true">
+              <svg class="postmark-svg" viewBox="0 0 130 65" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="34" cy="33" r="24" stroke="#4c3d34" stroke-width="1.6" />
+                <text x="34" y="25" text-anchor="middle" fill="#4c3d34" font-size="7.2" font-family="Georgia, serif" font-weight="bold">NORTH POLE</text>
+                <text x="34" y="36" text-anchor="middle" fill="#4c3d34" font-size="8.2" font-family="Georgia, serif" font-weight="bold">DEC 25</text>
+                <text x="34" y="47" text-anchor="middle" fill="#4c3d34" font-size="7.5" font-family="Georgia, serif">1958</text>
+                <path d="M62 20 Q74 14 86 20 T110 20 T128 20" stroke="#4c3d34" stroke-width="1.3" fill="none" />
+                <path d="M62 29 Q74 23 86 29 T110 29 T128 29" stroke="#4c3d34" stroke-width="1.3" fill="none" />
+                <path d="M62 38 Q74 32 86 38 T110 38 T128 38" stroke="#4c3d34" stroke-width="1.3" fill="none" />
+                <path d="M62 47 Q74 41 86 47 T110 47 T128 47" stroke="#4c3d34" stroke-width="1.3" fill="none" />
+              </svg>
+
+              <svg class="stamp-svg" viewBox="0 0 76 92" xmlns="http://www.w3.org/2000/svg">
+                <rect x="2" y="2" width="72" height="88" rx="4" fill="#fffdf8" stroke="#b99c6b" stroke-width="2" stroke-dasharray="3 2" />
+                <rect x="7" y="7" width="62" height="78" fill="#174032" />
+                <rect x="10" y="10" width="56" height="72" fill="none" stroke="#f0d17d" stroke-width="1.2" />
+                <text x="38" y="22" text-anchor="middle" fill="#f7e29c" font-size="8" font-family="Georgia, serif" font-weight="bold" letter-spacing="0.8">HOLIDAY</text>
+                <polygon points="38,27 42,37 52,37 44,43 47,53 38,47 29,53 32,43 24,37 34,37" fill="#cfa042" />
+                <text x="38" y="67" text-anchor="middle" fill="#fff7e2" font-size="13" font-family="Georgia, serif" font-weight="bold">3¢</text>
+                <text x="38" y="78" text-anchor="middle" fill="#f0d17d" font-size="7.5" font-family="Georgia, serif" letter-spacing="1">1958</text>
+              </svg>
+            </div>
+<h2 tabindex="-1" id="send-title" data-i="whoSmile">Who made you smile this year?</h2>
+<p data-i="sendSong">Send them a song for Christmas.</p>
+<div class="field-group">
+                <label for="input-to" class="field-label" data-i="to">To</label>
+                <input
+                  id="input-to"
+                  class="field-input"
+                  type="text"
+                  maxlength="40"
+                  placeholder="Mom, Dad or a friend" data-ip="phTo"
+                  autocomplete="off"
+                />
+              </div>
+
+              <div class="field-group">
+                <label for="input-from" class="field-label" data-i="fromL">From</label>
+                <input
+                  id="input-from"
+                  class="field-input"
+                  type="text"
+                  maxlength="40"
+                  placeholder="Your name" data-ip="phFrom"
+                  autocomplete="off"
+                />
+              </div>
+
+
+<div class="field-group"><label for="greeting" data-i="chooseWish">Choose a Christmas wish</label>
+<select id="greeting">
+<option value="home" data-i="o_home">Warm wishes</option><option value="family" data-i="o_family">For family</option>
+<option value="friend" data-i="o_friend">For a friend</option><option value="miss" data-i="o_miss">Missing you</option>
+<option value="love" data-i="o_love">For my love</option></select></div>
+<div class="field-group"><label for="input-msg" data-i="msgLabel">Your own words (optional, anyone with the link can read them)</label>
+<textarea id="input-msg" rows="3" maxlength="140" placeholder="A few words from the heart" data-ip="msgPh" autocomplete="off"></textarea></div>
+<p class="postcard-sub" data-i="namesNote">Names are optional. Anyone with the link can see them.</p>
+<div class="live-preview-box"><span id="live-preview-text"></span></div>
+<button type="button" class="preview-card-btn" onclick="applyPreviewAbove()" data-i="preview">Preview My Card</button>
+<div class="share-grid">
+                <div id="copy-help" hidden role="status">
+                  <label for="manual-link" class="field-label" data-i="pressHold">Press and hold the link, then choose Copy.</label>
+                  <textarea readonly class="field-input" rows="3" id="manual-link"></textarea>
+                </div>
+                <button hidden id="native-share" type="button" class="share-btn share-copy" data-i="nativeSend">Send by Message or Email</button>
+                <a
+                  id="share-wa"
+                  class="share-btn share-whatsapp"
+                  href="#"
+                  target="_top"
+                  rel="noopener noreferrer"
+                >
+
+                  <span data-i="wa">Share on WhatsApp</span>
+                </a>
+
+                <a
+                  id="share-fb"
+                  class="share-btn share-facebook"
+                  href="#"
+                  target="_top"
+                  rel="noopener noreferrer"
+                >
+
+                  <span data-i="fb">Share on Facebook</span>
+                </a>
+
+                <button
+                  type="button"
+                  id="share-copy-btn"
+                  class="share-btn share-copy"
+                  onclick="copyPersonalLink()"
+                >
+
+                  <span id="share-copy-label" data-i="copy">Copy Personal Link</span>
+                </button>
+              </div>
+              <p class="postcard-sub" data-i="copyNote">If an app doesn’t open, tap Copy Personal Link and paste it into your message.</p>
+<button hidden id="again-btn" type="button" class="share-btn share-copy" data-i="again">Send to someone else</button>
+
+</section>
+<section class="challenge">
+<h3 data-i="chTitle">Two dancers. Three mirrors.</h3>
+<p data-i="chText">Can you spot the cameraman before the music stops?</p>
+<a data-i="chBtn" href="https://www.facebook.com/reel/2015702786078692" target="_top" rel="noopener noreferrer">Watch the Dance on Facebook</a>
+</section>
+<footer><button type="button" onclick="closeCardToEnvelope()" data-i="close">Close My Card</button>
+<p class="print">The Nickeltones · Vylero Vintage Records</p>
+</footer></section>
+<section id="rest-view" class="music" hidden aria-label="The Nickeltones">
+<div class="bulbs" aria-hidden="true"></div>
+<h2 data-i="restTitle">This card is resting until next Christmas</h2>
+<p data-i="restText">Thank you for listening. The music is still waiting for you on YouTube.</p>
+<div class="yt-cta-stack">
+<a id="btn-sub2" class="yt-sub-btn" href="#" target="_top" rel="noopener noreferrer" data-i="sub" hidden>Subscribe to The Nickeltones</a>
+<a id="rest-pl" class="yt-playlist-btn" href="https://www.youtube.com/playlist?list=PLR7-7epkp030" target="_top" rel="noopener noreferrer" data-i="plBtn">Full Playlist on YouTube</a>
+<a id="rest-ytm" class="yt-music-btn" href="https://music.youtube.com/playlist?list=OLAK5uy_nr-uvHFugyuDMgN0ROC3qlz3ncAB_VpHM" target="_top" rel="noopener noreferrer" data-i="ytm">Album on YouTube Music</a>
+</div></section></main>
+<div id="link-help" role="dialog" aria-modal="true" aria-labelledby="link-title" hidden>
+    <div>
+      <h2 id="link-title" data-i="helpTitle">Did the link open?</h2>
+      <p id="link-status" role="status"></p>
+      <textarea id="link-address" aria-label="Link to copy" data-ia="linkAria" rows="2" readonly></textarea>
+      <button id="link-copy" class="share-btn share-copy" type="button">Copy Link</button>
+      <button id="link-share" class="share-btn share-facebook" type="button" data-i="shareLink" hidden>Share Link…</button>
+      <a id="link-retry" class="yt-playlist-btn" target="_blank" rel="noopener noreferrer" data-i="newTab">Open in a New Tab</a>
+      <button id="link-close" type="button" data-i="backCard">Back to My Card</button>
+    </div>
+  </div>
+  <div id="lang-dlg" role="dialog" aria-modal="true" aria-labelledby="lang-title" hidden>
+    <div>
+      <h2 id="lang-title"><svg class="ico" aria-hidden="true"><use href="#globe"/></svg><span data-i="langTitle">Choose your language</span></h2>
+      <div id="lang-list" class="lang-list"></div>
+      <button id="lang-close" type="button" data-i="backCard">Back to My Card</button>
+    </div>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* =====================================================
+       EASY CONFIGURATION — EDIT LINKS OR SONGS HERE
+       ===================================================== */
+    const CARD_CONFIG = {
+      brandName: "The Nickeltones",
+      channelUrl: "", // YouTube channel URL, e.g. https://www.youtube.com/@yourhandle (empty = no Subscribe button)
+      defaultMessage:
+        "May there be laughter in your kitchen, music in your living room and someone you love to dance with.",
+      playlistUrl: "https://www.youtube.com/playlist?list=PLR7-7epkp030",
+      ytMusicUrl:
+        "https://music.youtube.com/playlist?list=OLAK5uy_nr-uvHFugyuDMgN0ROC3qlz3ncAB_VpHM",
+      tracks: [
+        {
+          code: "A1",
+          title: "My Christmas Baby",
+          subtitle: "1958 Doo-Wop Holiday Video",
+          type: "video",
+          youtubeId: "aUI5zl3nXWE",
+          startSeconds: 0,
+          watchUrl: "https://www.youtube.com/watch?v=aUI5zl3nXWE"
+        },
+        {
+          code: "A2",
+          title: "Christmas Dream for You and Me",
+          subtitle: "1955 Cozy Vintage Ballad",
+          type: "video",
+          youtubeId: "XddoaZTqBaw",
+          startSeconds: 0,
+          watchUrl: "https://www.youtube.com/watch?v=XddoaZTqBaw"
+        },
+        {
+          code: "A3",
+          title: "Full Christmas Playlist",
+          subtitle: "All 1950s & 1960s Holiday Videos",
+          type: "playlist",
+          playlistId: "PLR7-7epkp030",
+          watchUrl: "https://www.youtube.com/playlist?list=PLR7-7epkp030"
+        }
+      ]
+    };
+
+    /* =====================================================
+       STATE
+       ===================================================== */
+    const LANGS = {"en":{"s":{"title":"A Musical Christmas Card from The Nickeltones","larger":"Larger text","standard":"Standard text","seal":"Open your card with the wax seal","cover":"Merry Christmas!","envTo":"A musical card for {to}","envYou":"A musical card for you","from":"From {from}","open":"Open & Play Music","hint":"Turn up the sound","greetTo":"Merry Christmas, {to}!","greet":"Merry Christmas!","sign":"With love, {from}","jump":"Send a card to someone","jumpSend":"Send My Card","jukebox":"Christmas Jukebox","musicHint":"If the music doesn’t start, tap play on the video.","player":"The Nickeltones Christmas Video Player","watch":"Watch on YouTube","openPl":"Open Playlist on YouTube","sel":"Selected","play":"Play","fullPl":"Full Christmas Playlist","plBtn":"Full Playlist on YouTube","ytm":"Album on YouTube Music","notOpen":"Links not opening?","getSel":"Get Selected Link","getPl":"Get Playlist Link","getAl":"Get Album Link","whoSmile":"Who made you smile this year?","sendSong":"Send them a song for Christmas.","to":"To","fromL":"From","phTo":"Mom, Dad or a friend","phFrom":"Your name","chooseWish":"Choose a Christmas wish","o_home":"Warm wishes","o_family":"For family","o_friend":"For a friend","o_miss":"Missing you","o_love":"For my love","w_home":"May there be laughter in your kitchen, music in your living room and someone you love to dance with.","w_family":"Of all the gifts under the tree, my favorite will always be the time we spend together. I’m so glad we’re family.","w_friend":"Some songs remind me of the good times. This one made me think of you. I’m so glad we’re friends.","w_miss":"I wish we could sit by the tree together tonight. Until we can, here’s a little music and a hug from me.","w_love":"If I could choose any Christmas gift, it would be one more slow dance with you in the glow of the tree.","namesNote":"Names are optional. Anyone with the link can see them.","preview":"Preview My Card","pressHold":"Press and hold the link, then choose Copy.","nativeSend":"Send by Message or Email","wa":"Share on WhatsApp","fb":"Share on Facebook","copy":"Copy Personal Link","copied":"✓ Link Copied! Now paste it in a message","copyNote":"If an app doesn’t open, tap Copy Personal Link and paste it into your message.","chTitle":"Two dancers. Three mirrors.","chText":"Can you spot the cameraman before the music stops?","chBtn":"Watch the Dance on Facebook","close":"Close My Card","helpTitle":"Did the link open?","helpSocial":"Copy the card link and paste it into your message or post.","helpOther":"Copy this link and paste it into Safari or Chrome.","helpCopied":"Link copied. You can paste it now.","helpTap":"Tap Copy Link or press and hold the address.","copyLink":"Copy Link","copyCard":"Copy Card Link","shareLink":"Share Link…","newTab":"Open in a New Tab","backCard":"Back to My Card","linkAria":"Link to copy","prevToast":"Here’s your preview!","copiedToast":"✓ Personal card link copied!","opening":"Opening {host}…","shareLine":"A little Christmas music for you. Open your card here:","shareTitle":"A Musical Christmas Card","langAria":"Language","langTitle":"Choose your language","sub":"Subscribe to The Nickeltones","again":"Send to someone else","back":"Send one back to {name}","ny":"Happy New Year!","msgLabel":"Your own words (optional, anyone with the link can read them)","msgPh":"A few words from the heart","restTitle":"This card is resting until next Christmas","restText":"Thank you for listening. The music is still waiting for you on YouTube."},"name":"English","dir":"ltr"},"es":{"s":{"title":"Una tarjeta navideña musical de The Nickeltones","larger":"Texto grande","standard":"Texto normal","seal":"Abre tu tarjeta con el sello de lacre","cover":"¡Feliz Navidad!","envTo":"Una tarjeta musical para {to}","envYou":"Una tarjeta musical para ti","from":"De parte de {from}","open":"Abrir y escuchar música","hint":"Sube el volumen","greetTo":"¡Feliz Navidad, {to}!","greet":"¡Feliz Navidad!","sign":"Con cariño, {from}","jump":"Enviar una tarjeta a alguien","jumpSend":"Enviar mi tarjeta","jukebox":"Gramola navideña","musicHint":"Si la música no empieza, toca play en el video.","player":"Reproductor de video navideño de The Nickeltones","watch":"Ver en YouTube","openPl":"Abrir la lista en YouTube","sel":"Seleccionada","play":"Reproducir","fullPl":"Lista navideña completa","plBtn":"Lista completa en YouTube","ytm":"Álbum en YouTube Music","notOpen":"¿No se abren los enlaces?","getSel":"Obtener enlace seleccionado","getPl":"Obtener enlace de la lista","getAl":"Obtener enlace del álbum","whoSmile":"¿Quién te hizo sonreír este año?","sendSong":"Envíale una canción por Navidad.","to":"Para","fromL":"De","phTo":"Mamá, papá o un amigo","phFrom":"Tu nombre","chooseWish":"Elige un deseo navideño","o_home":"Mis mejores deseos","o_family":"Para la familia","o_friend":"Para un amigo","o_miss":"Te extraño","o_love":"Para mi amor","w_home":"Que haya risas en tu cocina, música en tu sala y alguien a quien amas para bailar.","w_family":"De todos los regalos bajo el árbol, mi favorito siempre será el tiempo que pasamos juntos. Qué alegría ser familia.","w_friend":"Algunas canciones me recuerdan los buenos momentos. Esta me hizo pensar en ti. Qué alegría ser amigos.","w_miss":"Ojalá pudiéramos sentarnos junto al árbol esta noche. Mientras tanto, te mando un poco de música y un abrazo.","w_love":"Si pudiera elegir cualquier regalo de Navidad, sería un baile lento más contigo bajo la luz del árbol.","namesNote":"Los nombres son opcionales. Cualquiera con el enlace puede verlos.","preview":"Vista previa de mi tarjeta","pressHold":"Mantén pulsado el enlace y elige Copiar.","nativeSend":"Enviar por mensaje o correo","wa":"Compartir en WhatsApp","fb":"Compartir en Facebook","copy":"Copiar enlace personal","copied":"✓ ¡Enlace copiado! Ahora pégalo en un mensaje","copyNote":"Si una aplicación no se abre, toca Copiar enlace personal y pégalo en tu mensaje.","chTitle":"Dos bailarines. Tres espejos.","chText":"¿Puedes encontrar al camarógrafo antes de que pare la música?","chBtn":"Ver el baile en Facebook","close":"Cerrar mi tarjeta","helpTitle":"¿Se abrió el enlace?","helpSocial":"Copia el enlace de la tarjeta y pégalo en tu mensaje o publicación.","helpOther":"Copia este enlace y pégalo en Safari o Chrome.","helpCopied":"Enlace copiado. Ya puedes pegarlo.","helpTap":"Toca Copiar enlace o mantén pulsada la dirección.","copyLink":"Copiar enlace","copyCard":"Copiar enlace de la tarjeta","shareLink":"Compartir enlace…","newTab":"Abrir en una pestaña nueva","backCard":"Volver a mi tarjeta","linkAria":"Enlace para copiar","prevToast":"¡Aquí tienes la vista previa!","copiedToast":"✓ ¡Enlace personal copiado!","opening":"Abriendo {host}…","shareLine":"Un poco de música navideña para ti. Abre tu tarjeta aquí:","shareTitle":"Una tarjeta navideña musical","langAria":"Idioma","langTitle":"Elige tu idioma","sub":"Suscríbete a The Nickeltones","again":"Enviar a otra persona","back":"Enviar una a {name}","ny":"¡Feliz Año Nuevo!","msgLabel":"Tus propias palabras (opcional; cualquiera con el enlace puede leerlas)","msgPh":"Unas palabras de corazón","restTitle":"Esta tarjeta descansa hasta la próxima Navidad","restText":"Gracias por escuchar. La música sigue esperándote en YouTube."},"name":"Español","dir":"ltr"},"de":{"s":{"title":"Eine musikalische Weihnachtskarte von The Nickeltones","larger":"Größere Schrift","standard":"Normale Schrift","seal":"Öffne deine Karte mit dem Wachssiegel","cover":"Frohe Weihnachten!","envTo":"Eine musikalische Karte für {to}","envYou":"Eine musikalische Karte für dich","from":"Von {from}","open":"Öffnen & Musik abspielen","hint":"Lautstärke aufdrehen","greetTo":"Frohe Weihnachten, {to}!","greet":"Frohe Weihnachten!","sign":"Herzlich, {from}","jump":"Karte an jemanden senden","jumpSend":"Meine Karte senden","jukebox":"Weihnachts-Jukebox","musicHint":"Falls die Musik nicht startet, tippe im Video auf Play.","player":"The Nickeltones Weihnachtsvideo-Player","watch":"Auf YouTube ansehen","openPl":"Playlist auf YouTube öffnen","sel":"Ausgewählt","play":"Abspielen","fullPl":"Komplette Weihnachts-Playlist","plBtn":"Komplette Playlist auf YouTube","ytm":"Album auf YouTube Music","notOpen":"Links öffnen sich nicht?","getSel":"Link zum Lied kopieren","getPl":"Link zur Playlist kopieren","getAl":"Link zum Album kopieren","whoSmile":"Wer hat dich dieses Jahr zum Lächeln gebracht?","sendSong":"Schick ihr oder ihm ein Lied zu Weihnachten.","to":"An","fromL":"Von","phTo":"Mama, Papa oder ein Freund","phFrom":"Dein Name","chooseWish":"Wähle einen Weihnachtswunsch","o_home":"Herzliche Wünsche","o_family":"Für die Familie","o_friend":"Für einen Freund","o_miss":"Ich vermisse dich","o_love":"Für meine Liebe","w_home":"Mögen in deiner Küche Lachen, in deinem Wohnzimmer Musik und an deiner Seite jemand sein, mit dem du tanzen kannst.","w_family":"Von allen Geschenken unter dem Baum ist mein liebstes immer die gemeinsame Zeit. Ich bin so froh, dass wir eine Familie sind.","w_friend":"Manche Lieder erinnern mich an schöne Zeiten. Dieses hat mich an dich denken lassen. Ich bin so froh, dass wir Freunde sind.","w_miss":"Ich wünschte, wir könnten heute Abend gemeinsam am Baum sitzen. Bis dahin schicke ich dir etwas Musik und eine Umarmung.","w_love":"Wenn ich mir ein Weihnachtsgeschenk aussuchen dürfte, wäre es ein weiterer langsamer Tanz mit dir im Schein des Baumes.","namesNote":"Namen sind freiwillig. Jeder mit dem Link kann sie sehen.","preview":"Vorschau meiner Karte","pressHold":"Halte den Link gedrückt und wähle Kopieren.","nativeSend":"Per Nachricht oder E-Mail senden","wa":"Auf WhatsApp teilen","fb":"Auf Facebook teilen","copy":"Persönlichen Link kopieren","copied":"✓ Link kopiert! Jetzt in eine Nachricht einfügen","copyNote":"Falls sich eine App nicht öffnet, tippe auf Persönlichen Link kopieren und füge ihn in deine Nachricht ein.","chTitle":"Zwei Tänzer. Drei Spiegel.","chText":"Findest du den Kameramann, bevor die Musik endet?","chBtn":"Den Tanz auf Facebook ansehen","close":"Meine Karte schließen","helpTitle":"Hat sich der Link geöffnet?","helpSocial":"Kopiere den Kartenlink und füge ihn in deine Nachricht oder deinen Beitrag ein.","helpOther":"Kopiere diesen Link und füge ihn in Safari oder Chrome ein.","helpCopied":"Link kopiert. Du kannst ihn jetzt einfügen.","helpTap":"Tippe auf Link kopieren oder halte die Adresse gedrückt.","copyLink":"Link kopieren","copyCard":"Kartenlink kopieren","shareLink":"Link teilen…","newTab":"In neuem Tab öffnen","backCard":"Zurück zu meiner Karte","linkAria":"Link zum Kopieren","prevToast":"Hier ist deine Vorschau!","copiedToast":"✓ Persönlicher Link kopiert!","opening":"{host} wird geöffnet…","shareLine":"Ein bisschen Weihnachtsmusik für dich. Öffne deine Karte hier:","shareTitle":"Eine musikalische Weihnachtskarte","langAria":"Sprache","langTitle":"Sprache wählen","sub":"The Nickeltones abonnieren","again":"An jemand anderen senden","back":"Eine Karte an {name} zurückschicken","ny":"Ein gutes neues Jahr!","msgLabel":"Deine eigenen Worte (freiwillig, jeder mit dem Link kann sie lesen)","msgPh":"Ein paar Worte von Herzen","restTitle":"Diese Karte ruht bis zum nächsten Weihnachtsfest","restText":"Danke fürs Zuhören. Die Musik wartet weiter auf YouTube auf dich."},"name":"Deutsch","dir":"ltr"},"fr":{"s":{"title":"Une carte de Noël musicale de The Nickeltones","larger":"Texte plus grand","standard":"Texte normal","seal":"Ouvrez votre carte avec le sceau de cire","cover":"Joyeux Noël !","envTo":"Une carte musicale pour {to}","envYou":"Une carte musicale pour vous","from":"De la part de {from}","open":"Ouvrir et écouter la musique","hint":"Montez le son","greetTo":"Joyeux Noël, {to} !","greet":"Joyeux Noël !","sign":"Avec toute mon affection, {from}","jump":"Envoyer une carte à quelqu’un","jumpSend":"Envoyer ma carte","jukebox":"Le juke-box de Noël","musicHint":"Si la musique ne démarre pas, touchez lecture sur la vidéo.","player":"Lecteur vidéo de Noël The Nickeltones","watch":"Voir sur YouTube","openPl":"Ouvrir la liste sur YouTube","sel":"Sélectionné","play":"Lecture","fullPl":"Liste de Noël complète","plBtn":"Liste complète sur YouTube","ytm":"Album sur YouTube Music","notOpen":"Les liens ne s’ouvrent pas ?","getSel":"Obtenir le lien sélectionné","getPl":"Obtenir le lien de la liste","getAl":"Obtenir le lien de l’album","whoSmile":"Qui vous a fait sourire cette année ?","sendSong":"Envoyez-lui une chanson pour Noël.","to":"Pour","fromL":"De","phTo":"Maman, papa ou un ami","phFrom":"Votre prénom","chooseWish":"Choisissez un vœu de Noël","o_home":"Chaleureux vœux","o_family":"Pour la famille","o_friend":"Pour un ami","o_miss":"Vous me manquez","o_love":"Pour mon amour","w_home":"Que votre cuisine résonne de rires, votre salon de musique, et que quelqu’un que vous aimez danse avec vous.","w_family":"De tous les cadeaux sous le sapin, mon préféré restera toujours le temps passé ensemble. Je suis si heureux que nous soyons une famille.","w_friend":"Certaines chansons me rappellent les bons moments. Celle-ci m’a fait penser à vous. Je suis si heureux que nous soyons amis.","w_miss":"J’aimerais tant nous asseoir près du sapin ce soir. En attendant, voici un peu de musique et une accolade de ma part.","w_love":"Si je pouvais choisir un cadeau de Noël, ce serait une dernière danse lente avec toi dans la lueur du sapin.","namesNote":"Les noms sont facultatifs. Toute personne ayant le lien peut les voir.","preview":"Aperçu de ma carte","pressHold":"Maintenez le lien appuyé, puis choisissez Copier.","nativeSend":"Envoyer par message ou e-mail","wa":"Partager sur WhatsApp","fb":"Partager sur Facebook","copy":"Copier le lien personnel","copied":"✓ Lien copié ! Collez-le dans un message","copyNote":"Si une application ne s’ouvre pas, touchez Copier le lien personnel et collez-le dans votre message.","chTitle":"Deux danseurs. Trois miroirs.","chText":"Saurez-vous trouver le caméraman avant la fin de la musique ?","chBtn":"Voir la danse sur Facebook","close":"Fermer ma carte","helpTitle":"Le lien s’est-il ouvert ?","helpSocial":"Copiez le lien de la carte et collez-le dans votre message ou publication.","helpOther":"Copiez ce lien et collez-le dans Safari ou Chrome.","helpCopied":"Lien copié. Vous pouvez le coller.","helpTap":"Touchez Copier le lien ou maintenez l’adresse appuyée.","copyLink":"Copier le lien","copyCard":"Copier le lien de la carte","shareLink":"Partager le lien…","newTab":"Ouvrir dans un nouvel onglet","backCard":"Retour à ma carte","linkAria":"Lien à copier","prevToast":"Voici votre aperçu !","copiedToast":"✓ Lien personnel copié !","opening":"Ouverture de {host}…","shareLine":"Un peu de musique de Noël pour vous. Ouvrez votre carte ici :","shareTitle":"Une carte de Noël musicale","langAria":"Langue","langTitle":"Choisissez votre langue","sub":"S’abonner à The Nickeltones","again":"Envoyer à quelqu’un d’autre","back":"En renvoyer une à {name}","ny":"Bonne année !","msgLabel":"Vos propres mots (facultatif, toute personne ayant le lien peut les lire)","msgPh":"Quelques mots du cœur","restTitle":"Cette carte se repose jusqu’au prochain Noël","restText":"Merci de votre écoute. La musique vous attend toujours sur YouTube."},"name":"Français","dir":"ltr"},"ja":{"s":{"title":"The Nickeltonesからの音楽クリスマスカード","larger":"文字を大きく","standard":"標準の文字","seal":"封蝋のシールを押してカードを開く","cover":"メリークリスマス！","envTo":"{to}さんへの音楽カード","envYou":"あなたへの音楽カード","from":"{from}より","open":"開いて音楽を再生","hint":"音量を上げてください","greetTo":"{to}さん、メリークリスマス！","greet":"メリークリスマス！","sign":"愛をこめて、{from}","jump":"誰かにカードを送る","jumpSend":"カードを送る","jukebox":"クリスマス・ジュークボックス","musicHint":"音楽が始まらない場合は、動画の再生ボタンをタップしてください。","player":"The Nickeltones クリスマス動画プレーヤー","watch":"YouTubeで見る","openPl":"YouTubeでプレイリストを開く","sel":"選択中","play":"再生","fullPl":"クリスマス全曲プレイリスト","plBtn":"YouTubeで全曲プレイリスト","ytm":"YouTube Musicでアルバム","notOpen":"リンクが開きませんか？","getSel":"選択中の曲のリンクを取得","getPl":"プレイリストのリンクを取得","getAl":"アルバムのリンクを取得","whoSmile":"今年、あなたを笑顔にしてくれたのは誰ですか？","sendSong":"クリスマスにその人へ歌を贈りましょう。","to":"宛先","fromL":"差出人","phTo":"お母さん、お父さん、友だち","phFrom":"あなたの名前","chooseWish":"クリスマスのメッセージを選ぶ","o_home":"あたたかな願いを","o_family":"家族へ","o_friend":"友だちへ","o_miss":"会いたいです","o_love":"愛する人へ","w_home":"あなたのキッチンに笑い声が、リビングに音楽が響き、一緒に踊れる大切な人がそばにいますように。","w_family":"ツリーの下のどんなプレゼントよりも、ともに過ごす時間が私の一番の宝物です。家族でいられて本当にうれしいです。","w_friend":"ある歌は楽しかった日々を思い出させてくれます。この歌を聴いてあなたを思い出しました。友だちでいられて本当にうれしいです。","w_miss":"今夜、一緒にツリーのそばに座れたらいいのに。それまでは、少しの音楽と私からのハグを贈ります。","w_love":"クリスマスプレゼントを何でも選べるなら、ツリーの灯りの中で、あなたともう一度スローダンスを踊りたいです。","namesNote":"名前は入力しなくてもかまいません。リンクを知っている人は誰でも名前を見られます。","preview":"カードをプレビュー","pressHold":"リンクを長押しして「コピー」を選んでください。","nativeSend":"メッセージまたはメールで送る","wa":"WhatsAppで共有","fb":"Facebookで共有","copy":"専用リンクをコピー","copied":"✓ リンクをコピーしました！メッセージに貼り付けてください","copyNote":"アプリが開かない場合は「専用リンクをコピー」をタップして、メッセージに貼り付けてください。","chTitle":"ふたりのダンサー。三つの鏡。","chText":"音楽が止まる前に、カメラマンを見つけられますか？","chBtn":"Facebookでダンスを見る","close":"カードを閉じる","helpTitle":"リンクは開きましたか？","helpSocial":"カードのリンクをコピーして、メッセージや投稿に貼り付けてください。","helpOther":"このリンクをコピーして、SafariまたはChromeに貼り付けてください。","helpCopied":"リンクをコピーしました。貼り付けできます。","helpTap":"「リンクをコピー」をタップするか、アドレスを長押ししてください。","copyLink":"リンクをコピー","copyCard":"カードのリンクをコピー","shareLink":"リンクを共有…","newTab":"新しいタブで開く","backCard":"カードに戻る","linkAria":"コピーするリンク","prevToast":"プレビューです！","copiedToast":"✓ 専用カードのリンクをコピーしました！","opening":"{host}を開いています…","shareLine":"あなたにクリスマスの音楽を贈ります。こちらからカードを開いてください：","shareTitle":"音楽クリスマスカード","langAria":"言語","langTitle":"言語を選ぶ","sub":"The Nickeltonesをチャンネル登録","again":"別の人にも送る","back":"{name}さんにも送り返す","ny":"素敵な新年をお迎えください！","msgLabel":"ご自身の言葉（任意・リンクを知っている人は誰でも読めます）","msgPh":"心をこめた一言を","restTitle":"このカードは次のクリスマスまでお休みします","restText":"お聴きいただきありがとうございました。音楽はYouTubeでお待ちしています。"},"name":"日本語","dir":"ltr"},"pt":{"s":{"title":"Um cartão de Natal musical de The Nickeltones","larger":"Texto maior","standard":"Texto normal","seal":"Abra o seu cartão com o selo de lacre","cover":"Feliz Natal!","envTo":"Um cartão musical para {to}","envYou":"Um cartão musical para você","from":"De {from}","open":"Abrir e ouvir música","hint":"Aumente o volume","greetTo":"Feliz Natal, {to}!","greet":"Feliz Natal!","sign":"Com carinho, {from}","jump":"Enviar um cartão a alguém","jumpSend":"Enviar meu cartão","jukebox":"Jukebox de Natal","musicHint":"Se a música não começar, toque em play no vídeo.","player":"Player de vídeo de Natal The Nickeltones","watch":"Assistir no YouTube","openPl":"Abrir a playlist no YouTube","sel":"Selecionada","play":"Tocar","fullPl":"Playlist de Natal completa","plBtn":"Playlist completa no YouTube","ytm":"Álbum no YouTube Music","notOpen":"Os links não abrem?","getSel":"Obter link selecionado","getPl":"Obter link da playlist","getAl":"Obter link do álbum","whoSmile":"Quem fez você sorrir este ano?","sendSong":"Envie uma canção de Natal para essa pessoa.","to":"Para","fromL":"De","phTo":"Mãe, pai ou um amigo","phFrom":"Seu nome","chooseWish":"Escolha um desejo de Natal","o_home":"Votos calorosos","o_family":"Para a família","o_friend":"Para um amigo","o_miss":"Saudades de você","o_love":"Para o meu amor","w_home":"Que haja risadas na sua cozinha, música na sua sala e alguém que você ama para dançar.","w_family":"De todos os presentes debaixo da árvore, o meu favorito sempre será o tempo que passamos juntos. Que bom que somos uma família.","w_friend":"Algumas canções me lembram dos bons momentos. Esta me fez pensar em você. Que bom que somos amigos.","w_miss":"Queria poder sentar com você ao lado da árvore esta noite. Até lá, aqui vão um pouco de música e um abraço meu.","w_love":"Se eu pudesse escolher qualquer presente de Natal, seria mais uma dança lenta com você sob a luz da árvore.","namesNote":"Os nomes são opcionais. Qualquer pessoa com o link pode vê-los.","preview":"Pré-visualizar meu cartão","pressHold":"Mantenha o link pressionado e escolha Copiar.","nativeSend":"Enviar por mensagem ou e-mail","wa":"Compartilhar no WhatsApp","fb":"Compartilhar no Facebook","copy":"Copiar link pessoal","copied":"✓ Link copiado! Agora cole em uma mensagem","copyNote":"Se um aplicativo não abrir, toque em Copiar link pessoal e cole na sua mensagem.","chTitle":"Dois dançarinos. Três espelhos.","chText":"Você consegue achar o cinegrafista antes de a música parar?","chBtn":"Ver a dança no Facebook","close":"Fechar meu cartão","helpTitle":"O link abriu?","helpSocial":"Copie o link do cartão e cole na sua mensagem ou publicação.","helpOther":"Copie este link e cole no Safari ou no Chrome.","helpCopied":"Link copiado. Já pode colar.","helpTap":"Toque em Copiar link ou mantenha o endereço pressionado.","copyLink":"Copiar link","copyCard":"Copiar link do cartão","shareLink":"Compartilhar link…","newTab":"Abrir em nova aba","backCard":"Voltar ao meu cartão","linkAria":"Link para copiar","prevToast":"Aqui está a sua pré-visualização!","copiedToast":"✓ Link pessoal copiado!","opening":"Abrindo {host}…","shareLine":"Um pouco de música de Natal para você. Abra o seu cartão aqui:","shareTitle":"Um cartão de Natal musical","langAria":"Idioma","langTitle":"Escolha o seu idioma","sub":"Inscreva-se em The Nickeltones","again":"Enviar para outra pessoa","back":"Enviar um de volta para {name}","ny":"Feliz Ano Novo!","msgLabel":"Suas próprias palavras (opcional; qualquer pessoa com o link pode lê-las)","msgPh":"Algumas palavras de coração","restTitle":"Este cartão descansa até o próximo Natal","restText":"Obrigado por ouvir. A música continua esperando por você no YouTube."},"name":"Português","dir":"ltr"},"ro":{"s":{"title":"O felicitare muzicală de Crăciun de la The Nickeltones","larger":"Text mai mare","standard":"Text normal","seal":"Deschide felicitarea cu sigiliul de ceară","cover":"Crăciun fericit!","envTo":"O felicitare muzicală pentru {to}","envYou":"O felicitare muzicală pentru tine","from":"De la {from}","open":"Deschide și ascultă muzica","hint":"Dă sunetul mai tare","greetTo":"Crăciun fericit, {to}!","greet":"Crăciun fericit!","sign":"Cu drag, {from}","jump":"Trimite o felicitare cuiva","jumpSend":"Trimite felicitarea mea","jukebox":"Tonomatul de Crăciun","musicHint":"Dacă muzica nu pornește, apasă play pe videoclip.","player":"Playerul video de Crăciun The Nickeltones","watch":"Vezi pe YouTube","openPl":"Deschide lista pe YouTube","sel":"Selectat","play":"Ascultă","fullPl":"Lista completă de Crăciun","plBtn":"Lista completă pe YouTube","ytm":"Albumul pe YouTube Music","notOpen":"Linkurile nu se deschid?","getSel":"Obține linkul selectat","getPl":"Obține linkul listei","getAl":"Obține linkul albumului","whoSmile":"Cine te-a făcut să zâmbești anul acesta?","sendSong":"Trimite-i o melodie de Crăciun.","to":"Pentru","fromL":"De la","phTo":"Mama, tata sau un prieten","phFrom":"Numele tău","chooseWish":"Alege o urare de Crăciun","o_home":"Urări calde","o_family":"Pentru familie","o_friend":"Pentru un prieten","o_miss":"Mi-e dor de tine","o_love":"Pentru iubirea mea","w_home":"Să fie în bucătăria ta râsete, în sufragerie muzică și lângă tine cineva cu care să dansezi.","w_family":"Dintre toate darurile de sub brad, preferatul meu va fi mereu timpul petrecut împreună. Mă bucur atât de mult că suntem o familie.","w_friend":"Unele cântece îmi amintesc de vremurile frumoase. Acesta m-a făcut să mă gândesc la tine. Mă bucur atât de mult că suntem prieteni.","w_miss":"Mi-aș dori să stăm împreună lângă brad în seara asta. Până atunci, îți trimit puțină muzică și o îmbrățișare.","w_love":"Dacă aș putea alege orice dar de Crăciun, ar fi încă un dans lent cu tine în lumina bradului.","namesNote":"Numele sunt opționale. Oricine are linkul le poate vedea.","preview":"Previzualizează felicitarea","pressHold":"Ține apăsat pe link, apoi alege Copiere.","nativeSend":"Trimite prin mesaj sau e-mail","wa":"Trimite pe WhatsApp","fb":"Distribuie pe Facebook","copy":"Copiază linkul personal","copied":"✓ Link copiat! Acum lipește-l într-un mesaj","copyNote":"Dacă o aplicație nu se deschide, apasă Copiază linkul personal și lipește-l în mesaj.","chTitle":"Doi dansatori. Trei oglinzi.","chText":"Poți găsi cameramanul înainte să se oprească muzica?","chBtn":"Vezi dansul pe Facebook","close":"Închide felicitarea","helpTitle":"S-a deschis linkul?","helpSocial":"Copiază linkul felicitării și lipește-l în mesaj sau în postare.","helpOther":"Copiază acest link și lipește-l în Safari sau Chrome.","helpCopied":"Link copiat. Îl poți lipi acum.","helpTap":"Apasă Copiază linkul sau ține apăsat pe adresă.","copyLink":"Copiază linkul","copyCard":"Copiază linkul felicitării","shareLink":"Distribuie linkul…","newTab":"Deschide într-o filă nouă","backCard":"Înapoi la felicitare","linkAria":"Link de copiat","prevToast":"Iată previzualizarea!","copiedToast":"✓ Linkul personal a fost copiat!","opening":"Se deschide {host}…","shareLine":"Puțină muzică de Crăciun pentru tine. Deschide felicitarea aici:","shareTitle":"O felicitare muzicală de Crăciun","langAria":"Limbă","langTitle":"Alege limba","sub":"Abonează-te la The Nickeltones","again":"Trimite altcuiva","back":"Trimite una înapoi lui {name}","ny":"La mulți ani!","msgLabel":"Cuvintele tale (opțional, oricine are linkul le poate citi)","msgPh":"Câteva cuvinte din suflet","restTitle":"Această felicitare se odihnește până la Crăciunul viitor","restText":"Mulțumim că ai ascultat. Muzica te așteaptă în continuare pe YouTube."},"name":"Română","dir":"ltr"},"ru":{"s":{"title":"Музыкальная рождественская открытка от The Nickeltones","larger":"Крупный текст","standard":"Обычный текст","seal":"Откройте открытку, сломав сургучную печать","cover":"С Рождеством!","envTo":"Музыкальная открытка для {to}","envYou":"Музыкальная открытка для вас","from":"От {from}","open":"Открыть и включить музыку","hint":"Включите звук погромче","greetTo":"С Рождеством, {to}!","greet":"С Рождеством!","sign":"С любовью, {from}","jump":"Отправить открытку близким","jumpSend":"Отправить мою открытку","jukebox":"Рождественский музыкальный автомат","musicHint":"Если музыка не заиграла, нажмите «воспроизвести» на видео.","player":"Рождественский видеоплеер The Nickeltones","watch":"Смотреть на YouTube","openPl":"Открыть плейлист на YouTube","sel":"Выбрано","play":"Играть","fullPl":"Полный рождественский плейлист","plBtn":"Весь плейлист на YouTube","ytm":"Альбом на YouTube Music","notOpen":"Ссылки не открываются?","getSel":"Получить ссылку на выбранную песню","getPl":"Получить ссылку на плейлист","getAl":"Получить ссылку на альбом","whoSmile":"Кто заставил вас улыбнуться в этом году?","sendSong":"Отправьте этому человеку песню на Рождество.","to":"Кому","fromL":"От кого","phTo":"Мама, папа или друг","phFrom":"Ваше имя","chooseWish":"Выберите рождественское пожелание","o_home":"Тёплые пожелания","o_family":"Для семьи","o_friend":"Для друга","o_miss":"Скучаю по вам","o_love":"Для любимого человека","w_home":"Пусть на вашей кухне звучит смех, в гостиной музыка, а рядом будет тот, с кем вы любите танцевать.","w_family":"Из всех подарков под ёлкой мне всегда дороже всего время, проведённое вместе. Как хорошо, что мы одна семья.","w_friend":"Некоторые песни напоминают мне о счастливых временах. Эта заставила подумать о вас. Как хорошо, что мы друзья.","w_miss":"Как бы мне хотелось сегодня вечером сидеть вместе у ёлки. А пока — немного музыки и тёплые объятия от меня.","w_love":"Если бы можно было выбрать любой рождественский подарок, это был бы ещё один медленный танец с вами в свете ёлки.","namesNote":"Имена указывать необязательно. Их увидит любой, у кого есть ссылка.","preview":"Предпросмотр открытки","pressHold":"Нажмите на ссылку и удерживайте, затем выберите «Копировать».","nativeSend":"Отправить сообщением или по почте","wa":"Поделиться в WhatsApp","fb":"Поделиться в Facebook","copy":"Скопировать личную ссылку","copied":"✓ Ссылка скопирована! Вставьте её в сообщение","copyNote":"Если приложение не открывается, нажмите «Скопировать личную ссылку» и вставьте её в сообщение.","chTitle":"Двое танцоров. Три зеркала.","chText":"Сможете найти оператора, пока не смолкла музыка?","chBtn":"Смотреть танец на Facebook","close":"Закрыть открытку","helpTitle":"Ссылка открылась?","helpSocial":"Скопируйте ссылку на открытку и вставьте её в сообщение или пост.","helpOther":"Скопируйте эту ссылку и вставьте её в Safari или Chrome.","helpCopied":"Ссылка скопирована. Теперь можно вставить.","helpTap":"Нажмите «Копировать ссылку» или удерживайте адрес.","copyLink":"Копировать ссылку","copyCard":"Копировать ссылку на открытку","shareLink":"Поделиться ссылкой…","newTab":"Открыть в новой вкладке","backCard":"Вернуться к открытке","linkAria":"Ссылка для копирования","prevToast":"Вот ваш предпросмотр!","copiedToast":"✓ Личная ссылка скопирована!","opening":"Открывается {host}…","shareLine":"Немного рождественской музыки для вас. Откройте открытку здесь:","shareTitle":"Музыкальная рождественская открытка","langAria":"Язык","langTitle":"Выберите язык","sub":"Подписаться на The Nickeltones","again":"Отправить кому-то ещё","back":"Отправить ответную открытку: {name}","ny":"С Новым годом!","msgLabel":"Ваши слова (по желанию; их прочтёт любой, у кого есть ссылка)","msgPh":"Несколько слов от души","restTitle":"Эта открытка отдыхает до следующего Рождества","restText":"Спасибо, что слушали. Музыка по-прежнему ждёт вас на YouTube."},"name":"Русский","dir":"ltr"},"uk":{"s":{"title":"Музична різдвяна листівка від The Nickeltones","larger":"Більший текст","standard":"Звичайний текст","seal":"Відкрийте листівку, зламавши сургучну печатку","cover":"Веселого Різдва!","envTo":"Музична листівка для {to}","envYou":"Музична листівка для вас","from":"Від {from}","open":"Відкрити й увімкнути музику","hint":"Увімкніть звук гучніше","greetTo":"Веселого Різдва, {to}!","greet":"Веселого Різдва!","sign":"З любов’ю, {from}","jump":"Надіслати листівку комусь","jumpSend":"Надіслати мою листівку","jukebox":"Різдвяний музичний автомат","musicHint":"Якщо музика не заграла, натисніть «відтворити» на відео.","player":"Різдвяний відеоплеєр The Nickeltones","watch":"Дивитися на YouTube","openPl":"Відкрити плейлист на YouTube","sel":"Вибрано","play":"Грати","fullPl":"Повний різдвяний плейлист","plBtn":"Увесь плейлист на YouTube","ytm":"Альбом на YouTube Music","notOpen":"Посилання не відкриваються?","getSel":"Отримати посилання на вибрану пісню","getPl":"Отримати посилання на плейлист","getAl":"Отримати посилання на альбом","whoSmile":"Хто змусив вас усміхнутися цього року?","sendSong":"Надішліть цій людині пісню на Різдво.","to":"Кому","fromL":"Від кого","phTo":"Мама, тато або друг","phFrom":"Ваше ім’я","chooseWish":"Оберіть різдвяне побажання","o_home":"Теплі побажання","o_family":"Для родини","o_friend":"Для друга","o_miss":"Сумую за вами","o_love":"Для коханої людини","w_home":"Нехай на вашій кухні лунає сміх, у вітальні музика, а поруч буде той, із ким ви любите танцювати.","w_family":"Із усіх подарунків під ялинкою мені завжди найдорожчий час, проведений разом. Як добре, що ми одна родина.","w_friend":"Деякі пісні нагадують мені про щасливі часи. Ця змусила подумати про вас. Як добре, що ми друзі.","w_miss":"Як би мені хотілося сьогодні ввечері сидіти разом біля ялинки. А поки що — трохи музики й тепле обійми від мене.","w_love":"Якби можна було обрати будь-який різдвяний подарунок, це був би ще один повільний танець із вами у світлі ялинки.","namesNote":"Імена вказувати необов’язково. Їх побачить кожен, хто має посилання.","preview":"Попередній перегляд листівки","pressHold":"Натисніть на посилання й утримуйте, потім оберіть «Копіювати».","nativeSend":"Надіслати повідомленням або поштою","wa":"Поділитися у WhatsApp","fb":"Поділитися у Facebook","copy":"Скопіювати особисте посилання","copied":"✓ Посилання скопійовано! Вставте його в повідомлення","copyNote":"Якщо застосунок не відкривається, натисніть «Скопіювати особисте посилання» і вставте його в повідомлення.","chTitle":"Двоє танцюристів. Три дзеркала.","chText":"Чи зможете ви знайти оператора, поки не стихла музика?","chBtn":"Дивитися танець на Facebook","close":"Закрити листівку","helpTitle":"Посилання відкрилося?","helpSocial":"Скопіюйте посилання на листівку й вставте його в повідомлення або допис.","helpOther":"Скопіюйте це посилання й вставте його в Safari або Chrome.","helpCopied":"Посилання скопійовано. Тепер можна вставити.","helpTap":"Натисніть «Копіювати посилання» або утримуйте адресу.","copyLink":"Копіювати посилання","copyCard":"Копіювати посилання на листівку","shareLink":"Поділитися посиланням…","newTab":"Відкрити в новій вкладці","backCard":"Повернутися до листівки","linkAria":"Посилання для копіювання","prevToast":"Ось ваш попередній перегляд!","copiedToast":"✓ Особисте посилання скопійовано!","opening":"Відкривається {host}…","shareLine":"Трохи різдвяної музики для вас. Відкрийте листівку тут:","shareTitle":"Музична різдвяна листівка","langAria":"Мова","langTitle":"Оберіть мову","sub":"Підписатися на The Nickeltones","again":"Надіслати комусь ще","back":"Надіслати відповідну листівку: {name}","ny":"З Новим роком!","msgLabel":"Ваші слова (за бажанням; їх прочитає кожен, хто має посилання)","msgPh":"Кілька слів від душі","restTitle":"Ця листівка відпочиває до наступного Різдва","restText":"Дякуємо, що слухали. Музика й надалі чекає на вас на YouTube."},"name":"Українська","dir":"ltr"},"it":{"s":{"title":"Un biglietto di Natale musicale da The Nickeltones","larger":"Testo più grande","standard":"Testo normale","seal":"Apri il biglietto con il sigillo di ceralacca","cover":"Buon Natale!","envTo":"Un biglietto musicale per {to}","envYou":"Un biglietto musicale per te","from":"Da {from}","open":"Apri e ascolta la musica","hint":"Alza il volume","greetTo":"Buon Natale, {to}!","greet":"Buon Natale!","sign":"Con affetto, {from}","jump":"Invia un biglietto a qualcuno","jumpSend":"Invia il mio biglietto","jukebox":"Jukebox di Natale","musicHint":"Se la musica non parte, tocca play sul video.","player":"Lettore video natalizio The Nickeltones","watch":"Guarda su YouTube","openPl":"Apri la playlist su YouTube","sel":"Selezionata","play":"Riproduci","fullPl":"Playlist natalizia completa","plBtn":"Playlist completa su YouTube","ytm":"Album su YouTube Music","notOpen":"I link non si aprono?","getSel":"Ottieni il link selezionato","getPl":"Ottieni il link della playlist","getAl":"Ottieni il link dell’album","whoSmile":"Chi ti ha fatto sorridere quest’anno?","sendSong":"Mandagli una canzone per Natale.","to":"Per","fromL":"Da","phTo":"Mamma, papà o un amico","phFrom":"Il tuo nome","chooseWish":"Scegli un augurio di Natale","o_home":"Calorosi auguri","o_family":"Per la famiglia","o_friend":"Per un amico","o_miss":"Mi manchi","o_love":"Per il mio amore","w_home":"Che ci siano risate nella tua cucina, musica nel tuo salotto e qualcuno che ami con cui ballare.","w_family":"Tra tutti i regali sotto l’albero, il mio preferito sarà sempre il tempo passato insieme. Sono felice che siamo una famiglia.","w_friend":"Certe canzoni mi ricordano i bei momenti. Questa mi ha fatto pensare a te. Sono felice che siamo amici.","w_miss":"Vorrei poter sedere insieme vicino all’albero stasera. Nel frattempo ti mando un po’ di musica e un abbraccio.","w_love":"Se potessi scegliere un regalo di Natale, sarebbe un altro ballo lento con te nella luce dell’albero.","namesNote":"I nomi sono facoltativi. Chiunque abbia il link può vederli.","preview":"Anteprima del mio biglietto","pressHold":"Tieni premuto il link, poi scegli Copia.","nativeSend":"Invia con messaggio o e-mail","wa":"Condividi su WhatsApp","fb":"Condividi su Facebook","copy":"Copia il link personale","copied":"✓ Link copiato! Ora incollalo in un messaggio","copyNote":"Se un’app non si apre, tocca Copia il link personale e incollalo nel messaggio.","chTitle":"Due ballerini. Tre specchi.","chText":"Riesci a trovare l’operatore prima che finisca la musica?","chBtn":"Guarda il ballo su Facebook","close":"Chiudi il mio biglietto","helpTitle":"Il link si è aperto?","helpSocial":"Copia il link del biglietto e incollalo nel messaggio o nel post.","helpOther":"Copia questo link e incollalo in Safari o Chrome.","helpCopied":"Link copiato. Ora puoi incollarlo.","helpTap":"Tocca Copia link o tieni premuto sull’indirizzo.","copyLink":"Copia link","copyCard":"Copia il link del biglietto","shareLink":"Condividi link…","newTab":"Apri in una nuova scheda","backCard":"Torna al mio biglietto","linkAria":"Link da copiare","prevToast":"Ecco la tua anteprima!","copiedToast":"✓ Link personale copiato!","opening":"Apertura di {host}…","shareLine":"Un po’ di musica natalizia per te. Apri il tuo biglietto qui:","shareTitle":"Un biglietto di Natale musicale","langAria":"Lingua","langTitle":"Scegli la tua lingua","sub":"Iscriviti a The Nickeltones","again":"Invia a qualcun altro","back":"Rispondi con un biglietto a {name}","ny":"Buon Anno!","msgLabel":"Le tue parole (facoltative, chiunque abbia il link può leggerle)","msgPh":"Poche parole dal cuore","restTitle":"Questo biglietto riposa fino al prossimo Natale","restText":"Grazie per l’ascolto. La musica ti aspetta ancora su YouTube."},"name":"Italiano","dir":"ltr"},"nl":{"s":{"title":"Een muzikale kerstkaart van The Nickeltones","larger":"Grotere tekst","standard":"Normale tekst","seal":"Open je kaart met het lakzegel","cover":"Prettige kerst!","envTo":"Een muzikale kaart voor {to}","envYou":"Een muzikale kaart voor jou","from":"Van {from}","open":"Openen en muziek afspelen","hint":"Zet het geluid aan","greetTo":"Prettige kerst, {to}!","greet":"Prettige kerst!","sign":"Met liefde, {from}","jump":"Stuur een kaart naar iemand","jumpSend":"Verstuur mijn kaart","jukebox":"Kerstjukebox","musicHint":"Start de muziek niet? Tik op afspelen in de video.","player":"The Nickeltones kerstvideospeler","watch":"Bekijken op YouTube","openPl":"Afspeellijst openen op YouTube","sel":"Geselecteerd","play":"Afspelen","fullPl":"Complete kerstafspeellijst","plBtn":"Hele afspeellijst op YouTube","ytm":"Album op YouTube Music","notOpen":"Openen de links niet?","getSel":"Link van gekozen nummer ophalen","getPl":"Link van afspeellijst ophalen","getAl":"Link van album ophalen","whoSmile":"Wie liet jou dit jaar glimlachen?","sendSong":"Stuur diegene een lied voor kerst.","to":"Aan","fromL":"Van","phTo":"Mama, papa of een vriend","phFrom":"Jouw naam","chooseWish":"Kies een kerstwens","o_home":"Warme wensen","o_family":"Voor familie","o_friend":"Voor een vriend","o_miss":"Ik mis je","o_love":"Voor mijn liefste","w_home":"Moge er gelach zijn in je keuken, muziek in je woonkamer en iemand van wie je houdt om mee te dansen.","w_family":"Van alle cadeaus onder de boom is de tijd samen altijd mijn favoriet. Ik ben zo blij dat we familie zijn.","w_friend":"Sommige liedjes herinneren me aan de mooie tijden. Dit liedje deed me aan jou denken. Ik ben zo blij dat we vrienden zijn.","w_miss":"Ik wou dat we vanavond samen bij de boom konden zitten. Tot die tijd stuur ik je wat muziek en een knuffel.","w_love":"Als ik een kerstcadeau mocht kiezen, was het nog één langzame dans met jou in de gloed van de boom.","namesNote":"Namen zijn optioneel. Iedereen met de link kan ze zien.","preview":"Voorbeeld van mijn kaart","pressHold":"Houd de link ingedrukt en kies Kopiëren.","nativeSend":"Verstuur per bericht of e-mail","wa":"Delen op WhatsApp","fb":"Delen op Facebook","copy":"Persoonlijke link kopiëren","copied":"✓ Link gekopieerd! Plak hem nu in een bericht","copyNote":"Opent een app niet? Tik op Persoonlijke link kopiëren en plak de link in je bericht.","chTitle":"Twee dansers. Drie spiegels.","chText":"Zie jij de cameraman voordat de muziek stopt?","chBtn":"Bekijk de dans op Facebook","close":"Mijn kaart sluiten","helpTitle":"Is de link geopend?","helpSocial":"Kopieer de kaartlink en plak hem in je bericht of bericht op social media.","helpOther":"Kopieer deze link en plak hem in Safari of Chrome.","helpCopied":"Link gekopieerd. Je kunt hem nu plakken.","helpTap":"Tik op Link kopiëren of houd het adres ingedrukt.","copyLink":"Link kopiëren","copyCard":"Kaartlink kopiëren","shareLink":"Link delen…","newTab":"Openen in nieuw tabblad","backCard":"Terug naar mijn kaart","linkAria":"Link om te kopiëren","prevToast":"Hier is je voorbeeld!","copiedToast":"✓ Persoonlijke link gekopieerd!","opening":"{host} wordt geopend…","shareLine":"Een beetje kerstmuziek voor jou. Open je kaart hier:","shareTitle":"Een muzikale kerstkaart","langAria":"Taal","langTitle":"Kies je taal","sub":"Abonneer je op The Nickeltones","again":"Stuur naar iemand anders","back":"Stuur er een terug naar {name}","ny":"Gelukkig nieuwjaar!","msgLabel":"Je eigen woorden (optioneel, iedereen met de link kan ze lezen)","msgPh":"Een paar woorden uit het hart","restTitle":"Deze kaart rust tot volgende kerst","restText":"Bedankt voor het luisteren. De muziek wacht nog op je op YouTube."},"name":"Nederlands","dir":"ltr"},"pl":{"s":{"title":"Muzyczna kartka bożonarodzeniowa od The Nickeltones","larger":"Większy tekst","standard":"Zwykły tekst","seal":"Otwórz kartkę przez woskową pieczęć","cover":"Wesołych Świąt!","envTo":"Muzyczna kartka dla: {to}","envYou":"Muzyczna kartka dla Ciebie","from":"Od: {from}","open":"Otwórz i włącz muzykę","hint":"Podgłośnij dźwięk","greetTo":"Wesołych Świąt, {to}!","greet":"Wesołych Świąt!","sign":"Z serdecznością, {from}","jump":"Wyślij kartkę komuś","jumpSend":"Wyślij moją kartkę","jukebox":"Świąteczna szafa grająca","musicHint":"Jeśli muzyka nie ruszy, dotknij przycisku odtwarzania na filmie.","player":"Świąteczny odtwarzacz wideo The Nickeltones","watch":"Obejrzyj na YouTube","openPl":"Otwórz playlistę na YouTube","sel":"Wybrano","play":"Odtwórz","fullPl":"Pełna świąteczna playlista","plBtn":"Pełna playlista na YouTube","ytm":"Album w YouTube Music","notOpen":"Linki się nie otwierają?","getSel":"Pobierz link do wybranego utworu","getPl":"Pobierz link do playlisty","getAl":"Pobierz link do albumu","whoSmile":"Kto wywołał Twój uśmiech w tym roku?","sendSong":"Wyślij tej osobie piosenkę na święta.","to":"Do","fromL":"Od","phTo":"Mama, tata lub przyjaciel","phFrom":"Twoje imię","chooseWish":"Wybierz życzenia świąteczne","o_home":"Ciepłe życzenia","o_family":"Dla rodziny","o_friend":"Dla przyjaciela","o_miss":"Tęsknię za Tobą","o_love":"Dla mojej miłości","w_home":"Niech w Twojej kuchni będzie śmiech, w salonie muzyka, a obok ktoś bliski, z kim zatańczysz.","w_family":"Ze wszystkich prezentów pod choinką najbardziej cenię wspólnie spędzony czas. Cieszę się, że jesteśmy rodziną.","w_friend":"Niektóre piosenki przypominają mi dobre chwile. Ta przypomniała mi Ciebie. Cieszę się, że jesteśmy przyjaciółmi.","w_miss":"Szkoda, że nie możemy dziś wieczorem usiąść razem przy choince. Na razie przesyłam trochę muzyki i uścisk.","w_love":"Gdybym mogła lub mógł wybrać prezent na święta, byłby to jeszcze jeden wolny taniec z Tobą w blasku choinki.","namesNote":"Imiona są opcjonalne. Każdy, kto ma link, może je zobaczyć.","preview":"Podgląd mojej kartki","pressHold":"Przytrzymaj link, a potem wybierz Kopiuj.","nativeSend":"Wyślij wiadomością lub e-mailem","wa":"Udostępnij na WhatsApp","fb":"Udostępnij na Facebooku","copy":"Kopiuj osobisty link","copied":"✓ Link skopiowany! Wklej go teraz do wiadomości","copyNote":"Jeśli aplikacja się nie otworzy, dotknij Kopiuj osobisty link i wklej go do wiadomości.","chTitle":"Dwoje tancerzy. Trzy lustra.","chText":"Czy zauważysz operatora kamery, zanim muzyka ucichnie?","chBtn":"Zobacz taniec na Facebooku","close":"Zamknij moją kartkę","helpTitle":"Czy link się otworzył?","helpSocial":"Skopiuj link do kartki i wklej go do wiadomości lub posta.","helpOther":"Skopiuj ten link i wklej go w Safari lub Chrome.","helpCopied":"Link skopiowany. Możesz go teraz wkleić.","helpTap":"Dotknij Kopiuj link lub przytrzymaj adres.","copyLink":"Kopiuj link","copyCard":"Kopiuj link do kartki","shareLink":"Udostępnij link…","newTab":"Otwórz w nowej karcie","backCard":"Wróć do mojej kartki","linkAria":"Link do skopiowania","prevToast":"Oto Twój podgląd!","copiedToast":"✓ Osobisty link skopiowany!","opening":"Otwieranie {host}…","shareLine":"Trochę świątecznej muzyki dla Ciebie. Otwórz kartkę tutaj:","shareTitle":"Muzyczna kartka bożonarodzeniowa","langAria":"Język","langTitle":"Wybierz język","sub":"Subskrybuj The Nickeltones","again":"Wyślij komuś innemu","back":"Wyślij kartkę zwrotną do: {name}","ny":"Szczęśliwego Nowego Roku!","msgLabel":"Twoje własne słowa (opcjonalnie, każdy z linkiem może je przeczytać)","msgPh":"Kilka słów od serca","restTitle":"Ta kartka odpoczywa do następnych świąt","restText":"Dziękujemy za wysłuchanie. Muzyka wciąż czeka na Ciebie na YouTube."},"name":"Polski","dir":"ltr"},"tr":{"s":{"title":"The Nickeltones’tan Müzikli Noel Kartı","larger":"Büyük yazı","standard":"Normal yazı","seal":"Kartınızı mum mührüyle açın","cover":"Mutlu Noeller!","envTo":"{to} için müzikli bir kart","envYou":"Sizin için müzikli bir kart","from":"Gönderen: {from}","open":"Aç ve müziği çal","hint":"Sesi açın","greetTo":"Mutlu Noeller, {to}!","greet":"Mutlu Noeller!","sign":"Sevgilerimle, {from}","jump":"Birine kart gönder","jumpSend":"Kartımı gönder","jukebox":"Noel Müzik Kutusu","musicHint":"Müzik başlamazsa videodaki oynat düğmesine dokunun.","player":"The Nickeltones Noel Video Oynatıcısı","watch":"YouTube’da izle","openPl":"Çalma listesini YouTube’da aç","sel":"Seçili","play":"Çal","fullPl":"Tam Noel Çalma Listesi","plBtn":"Tüm çalma listesi YouTube’da","ytm":"YouTube Music’te albüm","notOpen":"Bağlantılar açılmıyor mu?","getSel":"Seçili şarkının bağlantısını al","getPl":"Çalma listesi bağlantısını al","getAl":"Albüm bağlantısını al","whoSmile":"Bu yıl sizi kim güldürdü?","sendSong":"Noel için ona bir şarkı gönderin.","to":"Kime","fromL":"Kimden","phTo":"Anne, baba veya bir arkadaş","phFrom":"Adınız","chooseWish":"Bir Noel dileği seçin","o_home":"Sıcak dilekler","o_family":"Aile için","o_friend":"Bir arkadaş için","o_miss":"Seni özledim","o_love":"Sevgilim için","w_home":"Mutfağınızda kahkaha, oturma odanızda müzik ve yanınızda birlikte dans edeceğiniz biri olsun.","w_family":"Ağacın altındaki tüm hediyeler arasında en sevdiğim her zaman birlikte geçirdiğimiz zaman olacak. Aile olduğumuz için çok mutluyum.","w_friend":"Bazı şarkılar bana güzel günleri hatırlatır. Bu şarkı bana sizi düşündürdü. Arkadaş olduğumuz için çok mutluyum.","w_miss":"Keşke bu akşam ağacın yanında birlikte oturabilsek. O zamana kadar sana biraz müzik ve sıcak bir sarılma gönderiyorum.","w_love":"Herhangi bir Noel hediyesi seçebilseydim, ağacın ışığında seninle bir yavaş dans daha olurdu.","namesNote":"İsimler isteğe bağlıdır. Bağlantıya sahip herkes görebilir.","preview":"Kartımı önizle","pressHold":"Bağlantıya basılı tutun, sonra Kopyala’yı seçin.","nativeSend":"Mesaj veya e-posta ile gönder","wa":"WhatsApp’ta paylaş","fb":"Facebook’ta paylaş","copy":"Kişisel bağlantıyı kopyala","copied":"✓ Bağlantı kopyalandı! Şimdi bir mesaja yapıştırın","copyNote":"Bir uygulama açılmazsa Kişisel bağlantıyı kopyala’ya dokunun ve mesajınıza yapıştırın.","chTitle":"İki dansçı. Üç ayna.","chText":"Müzik bitmeden kameramanı bulabilir misiniz?","chBtn":"Dansı Facebook’ta izle","close":"Kartımı kapat","helpTitle":"Bağlantı açıldı mı?","helpSocial":"Kart bağlantısını kopyalayıp mesajınıza veya gönderinize yapıştırın.","helpOther":"Bu bağlantıyı kopyalayıp Safari veya Chrome’a yapıştırın.","helpCopied":"Bağlantı kopyalandı. Şimdi yapıştırabilirsiniz.","helpTap":"Bağlantıyı kopyala’ya dokunun veya adrese basılı tutun.","copyLink":"Bağlantıyı kopyala","copyCard":"Kart bağlantısını kopyala","shareLink":"Bağlantıyı paylaş…","newTab":"Yeni sekmede aç","backCard":"Kartıma dön","linkAria":"Kopyalanacak bağlantı","prevToast":"İşte önizlemeniz!","copiedToast":"✓ Kişisel kart bağlantısı kopyalandı!","opening":"{host} açılıyor…","shareLine":"Sizin için biraz Noel müziği. Kartınızı buradan açın:","shareTitle":"Müzikli Noel Kartı","langAria":"Dil","langTitle":"Dilinizi seçin","sub":"The Nickeltones’a abone ol","again":"Başka birine gönder","back":"{name} kişisine karşılık gönder","ny":"Mutlu yıllar!","msgLabel":"Kendi sözleriniz (isteğe bağlı, bağlantıya sahip herkes okuyabilir)","msgPh":"Gönülden birkaç söz","restTitle":"Bu kart gelecek Noel’e kadar dinleniyor","restText":"Dinlediğiniz için teşekkürler. Müzik sizi hâlâ YouTube’da bekliyor."},"name":"Türkçe","dir":"ltr"},"ar":{"s":{"title":"بطاقة ميلاد موسيقية من The Nickeltones","larger":"نص أكبر","standard":"نص عادي","seal":"افتح بطاقتك بختم الشمع","cover":"عيد ميلاد مجيد!","envTo":"بطاقة موسيقية إلى {to}","envYou":"بطاقة موسيقية لك","from":"من {from}","open":"افتح وشغّل الموسيقى","hint":"ارفع الصوت","greetTo":"عيد ميلاد مجيد يا {to}!","greet":"عيد ميلاد مجيد!","sign":"مع خالص المحبة، {from}","jump":"أرسل بطاقة إلى شخص ما","jumpSend":"أرسل بطاقتي","jukebox":"صندوق موسيقى الميلاد","musicHint":"إذا لم تبدأ الموسيقى، اضغط على زر التشغيل في الفيديو.","player":"مشغّل فيديو الميلاد من The Nickeltones","watch":"شاهد على يوتيوب","openPl":"افتح قائمة التشغيل على يوتيوب","sel":"محدد","play":"تشغيل","fullPl":"قائمة تشغيل الميلاد الكاملة","plBtn":"قائمة التشغيل الكاملة على يوتيوب","ytm":"الألبوم على YouTube Music","notOpen":"الروابط لا تفتح؟","getSel":"احصل على رابط الأغنية المحددة","getPl":"احصل على رابط قائمة التشغيل","getAl":"احصل على رابط الألبوم","whoSmile":"من أضحكك هذا العام؟","sendSong":"أرسل له أغنية بمناسبة الميلاد.","to":"إلى","fromL":"من","phTo":"أمي أو أبي أو صديق","phFrom":"اسمك","chooseWish":"اختر أمنية للميلاد","o_home":"أمنيات دافئة","o_family":"للعائلة","o_friend":"لصديق","o_miss":"أشتاق إليك","o_love":"لحبيبي","w_home":"أتمنى أن يملأ الضحك مطبخك، والموسيقى غرفة جلوسك، وأن يكون بجانبك من تحب لترقصا معًا.","w_family":"من بين كل الهدايا تحت الشجرة، أحبها إليّ دائمًا الوقت الذي نقضيه معًا. يسعدني جدًا أننا عائلة.","w_friend":"بعض الأغاني تذكّرني بالأوقات الجميلة. هذه الأغنية جعلتني أفكر فيك. يسعدني جدًا أننا أصدقاء.","w_miss":"أتمنى لو نجلس معًا بجانب الشجرة هذه الليلة. وإلى ذلك الحين، أرسل لك بعض الموسيقى وعناقًا مني.","w_love":"لو أمكنني اختيار أي هدية للميلاد، لاخترت رقصة بطيئة أخرى معك في وهج الشجرة.","namesNote":"الأسماء اختيارية. يمكن لأي شخص لديه الرابط رؤيتها.","preview":"معاينة بطاقتي","pressHold":"اضغط مطولًا على الرابط ثم اختر نسخ.","nativeSend":"أرسل برسالة أو بريد إلكتروني","wa":"شارك على واتساب","fb":"شارك على فيسبوك","copy":"انسخ الرابط الشخصي","copied":"✓ تم نسخ الرابط! الصقه الآن في رسالة","copyNote":"إذا لم يفتح تطبيق ما، اضغط على نسخ الرابط الشخصي والصقه في رسالتك.","chTitle":"راقصان. ثلاث مرايا.","chText":"هل تستطيع أن تجد المصوّر قبل أن تتوقف الموسيقى؟","chBtn":"شاهد الرقصة على فيسبوك","close":"أغلق بطاقتي","helpTitle":"هل فُتح الرابط؟","helpSocial":"انسخ رابط البطاقة والصقه في رسالتك أو منشورك.","helpOther":"انسخ هذا الرابط والصقه في Safari أو Chrome.","helpCopied":"تم نسخ الرابط. يمكنك لصقه الآن.","helpTap":"اضغط على نسخ الرابط أو اضغط مطولًا على العنوان.","copyLink":"انسخ الرابط","copyCard":"انسخ رابط البطاقة","shareLink":"شارك الرابط…","newTab":"افتح في علامة تبويب جديدة","backCard":"العودة إلى بطاقتي","linkAria":"الرابط المراد نسخه","prevToast":"هذه معاينتك!","copiedToast":"✓ تم نسخ رابط البطاقة الشخصي!","opening":"جارٍ فتح {host}…","shareLine":"بعض موسيقى الميلاد لك. افتح بطاقتك من هنا:","shareTitle":"بطاقة ميلاد موسيقية","langAria":"اللغة","langTitle":"اختر لغتك","sub":"اشترك في The Nickeltones","again":"أرسل إلى شخص آخر","back":"أرسل بطاقة ردًا إلى {name}","ny":"سنة جديدة سعيدة!","msgLabel":"كلماتك الخاصة (اختياري، يمكن لأي شخص لديه الرابط قراءتها)","msgPh":"بضع كلمات من القلب","restTitle":"هذه البطاقة تستريح حتى عيد الميلاد القادم","restText":"شكرًا لاستماعك. الموسيقى ما زالت في انتظارك على يوتيوب."},"name":"العربية","dir":"rtl"},"hi":{"s":{"title":"The Nickeltones की ओर से संगीतमय क्रिसमस कार्ड","larger":"बड़े अक्षर","standard":"सामान्य अक्षर","seal":"मोम की मुहर से अपना कार्ड खोलें","cover":"क्रिसमस मुबारक!","envTo":"{to} के लिए एक संगीतमय कार्ड","envYou":"आपके लिए एक संगीतमय कार्ड","from":"{from} की ओर से","open":"खोलें और संगीत सुनें","hint":"आवाज़ बढ़ा लें","greetTo":"क्रिसमस मुबारक, {to}!","greet":"क्रिसमस मुबारक!","sign":"प्यार सहित, {from}","jump":"किसी को कार्ड भेजें","jumpSend":"मेरा कार्ड भेजें","jukebox":"क्रिसमस जूकबॉक्स","musicHint":"अगर संगीत शुरू न हो तो वीडियो पर प्ले दबाएँ।","player":"The Nickeltones क्रिसमस वीडियो प्लेयर","watch":"YouTube पर देखें","openPl":"YouTube पर प्लेलिस्ट खोलें","sel":"चुना गया","play":"चलाएँ","fullPl":"पूरी क्रिसमस प्लेलिस्ट","plBtn":"YouTube पर पूरी प्लेलिस्ट","ytm":"YouTube Music पर एल्बम","notOpen":"लिंक नहीं खुल रहे?","getSel":"चुने गए गाने का लिंक पाएँ","getPl":"प्लेलिस्ट का लिंक पाएँ","getAl":"एल्बम का लिंक पाएँ","whoSmile":"इस साल किसने आपको मुस्कुराने की वजह दी?","sendSong":"क्रिसमस पर उन्हें एक गाना भेजें।","to":"किसके लिए","fromL":"किसकी ओर से","phTo":"माँ, पिताजी या कोई दोस्त","phFrom":"आपका नाम","chooseWish":"क्रिसमस की शुभकामना चुनें","o_home":"हार्दिक शुभकामनाएँ","o_family":"परिवार के लिए","o_friend":"दोस्त के लिए","o_miss":"आपकी याद आती है","o_love":"मेरे प्यार के लिए","w_home":"आपकी रसोई में हँसी हो, आपके कमरे में संगीत हो और साथ नाचने के लिए कोई अपना हो।","w_family":"पेड़ के नीचे रखे सारे तोहफ़ों में मुझे सबसे प्यारा हमारा साथ बिताया समय है। मुझे बहुत खुशी है कि हम एक परिवार हैं।","w_friend":"कुछ गाने अच्छे दिनों की याद दिलाते हैं। इस गाने ने मुझे आपकी याद दिलाई। मुझे बहुत खुशी है कि हम दोस्त हैं।","w_miss":"काश आज रात हम साथ बैठकर क्रिसमस ट्री को निहार पाते। तब तक मेरी ओर से थोड़ा संगीत और एक गर्म गले लगना।","w_love":"अगर मैं क्रिसमस का कोई भी तोहफ़ा चुन पाऊँ, तो वह पेड़ की रोशनी में तुम्हारे साथ एक और धीमा नाच होगा।","namesNote":"नाम लिखना ज़रूरी नहीं है। लिंक वाला हर व्यक्ति उन्हें देख सकता है।","preview":"मेरे कार्ड का पूर्वावलोकन","pressHold":"लिंक को दबाए रखें, फिर कॉपी चुनें।","nativeSend":"संदेश या ईमेल से भेजें","wa":"WhatsApp पर साझा करें","fb":"Facebook पर साझा करें","copy":"निजी लिंक कॉपी करें","copied":"✓ लिंक कॉपी हो गया! अब इसे संदेश में पेस्ट करें","copyNote":"अगर कोई ऐप न खुले तो निजी लिंक कॉपी करें दबाएँ और उसे अपने संदेश में पेस्ट करें।","chTitle":"दो नर्तक। तीन आईने।","chText":"संगीत रुकने से पहले क्या आप कैमरामैन को ढूँढ सकते हैं?","chBtn":"Facebook पर नृत्य देखें","close":"मेरा कार्ड बंद करें","helpTitle":"क्या लिंक खुला?","helpSocial":"कार्ड का लिंक कॉपी करें और अपने संदेश या पोस्ट में पेस्ट करें।","helpOther":"यह लिंक कॉपी करें और Safari या Chrome में पेस्ट करें।","helpCopied":"लिंक कॉपी हो गया। अब आप इसे पेस्ट कर सकते हैं।","helpTap":"लिंक कॉपी करें दबाएँ या पते को दबाए रखें।","copyLink":"लिंक कॉपी करें","copyCard":"कार्ड का लिंक कॉपी करें","shareLink":"लिंक साझा करें…","newTab":"नए टैब में खोलें","backCard":"मेरे कार्ड पर लौटें","linkAria":"कॉपी करने के लिए लिंक","prevToast":"यह रहा आपका पूर्वावलोकन!","copiedToast":"✓ निजी कार्ड लिंक कॉपी हो गया!","opening":"{host} खुल रहा है…","shareLine":"आपके लिए थोड़ा क्रिसमस संगीत। अपना कार्ड यहाँ खोलें:","shareTitle":"संगीतमय क्रिसमस कार्ड","langAria":"भाषा","langTitle":"अपनी भाषा चुनें","sub":"The Nickeltones को सब्सक्राइब करें","again":"किसी और को भेजें","back":"{name} को एक कार्ड वापस भेजें","ny":"नया साल मुबारक!","msgLabel":"आपके अपने शब्द (वैकल्पिक, लिंक वाला कोई भी इन्हें पढ़ सकता है)","msgPh":"दिल से कुछ शब्द","restTitle":"यह कार्ड अगले क्रिसमस तक आराम कर रहा है","restText":"सुनने के लिए धन्यवाद। संगीत आपका YouTube पर इंतज़ार कर रहा है।"},"name":"हिन्दी","dir":"ltr"},"zh":{"s":{"title":"The Nickeltones 送来的音乐圣诞贺卡","larger":"大字","standard":"标准字","seal":"用火漆封印打开你的贺卡","cover":"圣诞快乐！","envTo":"送给{to}的音乐贺卡","envYou":"送给你的音乐贺卡","from":"来自 {from}","open":"打开并播放音乐","hint":"请调大音量","greetTo":"圣诞快乐，{to}！","greet":"圣诞快乐！","sign":"满怀爱意，{from}","jump":"给某人寄一张贺卡","jumpSend":"发送我的贺卡","jukebox":"圣诞点唱机","musicHint":"如果音乐没有响起，请点击视频上的播放键。","player":"The Nickeltones 圣诞视频播放器","watch":"在 YouTube 观看","openPl":"在 YouTube 打开播放列表","sel":"已选","play":"播放","fullPl":"完整圣诞播放列表","plBtn":"YouTube 完整播放列表","ytm":"YouTube Music 专辑","notOpen":"链接打不开？","getSel":"获取所选歌曲链接","getPl":"获取播放列表链接","getAl":"获取专辑链接","whoSmile":"今年是谁让你露出了笑容？","sendSong":"送他一首圣诞歌吧。","to":"收件人","fromL":"寄件人","phTo":"妈妈、爸爸或朋友","phFrom":"你的名字","chooseWish":"选择圣诞祝福","o_home":"温暖的祝福","o_family":"送给家人","o_friend":"送给朋友","o_miss":"想念你","o_love":"送给我爱的人","w_home":"愿你的厨房里有欢笑，客厅里有音乐，身边有你爱的人与你共舞。","w_family":"树下所有的礼物中，我最珍爱的永远是我们在一起的时光。能成为一家人，我感到无比幸福。","w_friend":"有些歌会让我想起美好的时光，这首歌让我想起了你。能和你做朋友，我感到无比幸福。","w_miss":"真希望今晚我们能一起坐在圣诞树旁。在那之前，先送你一点音乐和一个拥抱。","w_love":"如果可以选择任何圣诞礼物，我愿选择在圣诞树的光芒中再与你跳一支慢舞。","namesNote":"名字可以不填。任何拿到链接的人都能看到。","preview":"预览我的贺卡","pressHold":"长按链接，然后选择“拷贝”。","nativeSend":"通过短信或邮件发送","wa":"分享到 WhatsApp","fb":"分享到 Facebook","copy":"复制专属链接","copied":"✓ 链接已复制！现在粘贴到消息里吧","copyNote":"如果某个应用打不开，请点击“复制专属链接”，再粘贴到你的消息中。","chTitle":"两位舞者。三面镜子。","chText":"音乐停止之前，你能找到摄影师吗？","chBtn":"在 Facebook 观看舞蹈","close":"关闭我的贺卡","helpTitle":"链接打开了吗？","helpSocial":"复制贺卡链接，粘贴到你的消息或帖子里。","helpOther":"复制此链接，粘贴到 Safari 或 Chrome 中。","helpCopied":"链接已复制，现在可以粘贴了。","helpTap":"点击“复制链接”，或长按地址。","copyLink":"复制链接","copyCard":"复制贺卡链接","shareLink":"分享链接…","newTab":"在新标签页打开","backCard":"返回我的贺卡","linkAria":"要复制的链接","prevToast":"这是你的预览！","copiedToast":"✓ 专属贺卡链接已复制！","opening":"正在打开 {host}…","shareLine":"送你一点圣诞音乐。在这里打开你的贺卡：","shareTitle":"音乐圣诞贺卡","langAria":"语言","langTitle":"选择语言","sub":"订阅 The Nickeltones","again":"再发给别人","back":"回寄一张给{name}","ny":"新年快乐！","msgLabel":"你自己的话（可选，任何拿到链接的人都能读到）","msgPh":"几句心里话","restTitle":"这张贺卡将休息到下一个圣诞节","restText":"感谢你的聆听。音乐仍在 YouTube 等着你。"},"name":"简体中文","dir":"ltr"},"ko":{"s":{"title":"The Nickeltones가 보내는 음악 크리스마스 카드","larger":"큰 글씨","standard":"기본 글씨","seal":"밀랍 인장으로 카드를 열어 보세요","cover":"메리 크리스마스!","envTo":"{to}님을 위한 음악 카드","envYou":"당신을 위한 음악 카드","from":"보낸 사람: {from}","open":"열고 음악 재생하기","hint":"소리를 키워 주세요","greetTo":"{to}님, 메리 크리스마스!","greet":"메리 크리스마스!","sign":"사랑을 담아, {from}","jump":"누군가에게 카드 보내기","jumpSend":"내 카드 보내기","jukebox":"크리스마스 주크박스","musicHint":"음악이 시작되지 않으면 영상의 재생 버튼을 눌러 주세요.","player":"The Nickeltones 크리스마스 영상 플레이어","watch":"YouTube에서 보기","openPl":"YouTube에서 재생목록 열기","sel":"선택됨","play":"재생","fullPl":"크리스마스 전체 재생목록","plBtn":"YouTube 전체 재생목록","ytm":"YouTube Music 앨범","notOpen":"링크가 열리지 않나요?","getSel":"선택한 곡 링크 가져오기","getPl":"재생목록 링크 가져오기","getAl":"앨범 링크 가져오기","whoSmile":"올해 당신을 웃게 해 준 사람은 누구인가요?","sendSong":"크리스마스 노래를 선물해 보세요.","to":"받는 사람","fromL":"보내는 사람","phTo":"엄마, 아빠 또는 친구","phFrom":"내 이름","chooseWish":"크리스마스 인사 고르기","o_home":"따뜻한 인사","o_family":"가족에게","o_friend":"친구에게","o_miss":"보고 싶어요","o_love":"사랑하는 사람에게","w_home":"당신의 부엌에는 웃음이, 거실에는 음악이, 곁에는 함께 춤출 사랑하는 사람이 있기를 바랍니다.","w_family":"트리 아래 모든 선물 중에서 제가 가장 좋아하는 것은 언제나 함께 보내는 시간이에요. 우리가 가족이라 정말 기뻐요.","w_friend":"어떤 노래는 좋았던 시절을 떠올리게 해요. 이 노래를 들으니 당신이 생각났어요. 우리가 친구라서 정말 기뻐요.","w_miss":"오늘 밤 트리 옆에 함께 앉아 있을 수 있다면 좋겠어요. 그때까지 작은 음악과 따뜻한 포옹을 보냅니다.","w_love":"크리스마스 선물을 무엇이든 고를 수 있다면, 트리의 불빛 속에서 당신과 한 번 더 느린 춤을 추고 싶어요.","namesNote":"이름은 선택 사항입니다. 링크를 가진 사람은 누구나 볼 수 있어요.","preview":"내 카드 미리보기","pressHold":"링크를 길게 누른 다음 복사를 선택하세요.","nativeSend":"메시지 또는 이메일로 보내기","wa":"WhatsApp으로 공유","fb":"Facebook으로 공유","copy":"개인 링크 복사","copied":"✓ 링크가 복사되었어요! 메시지에 붙여넣으세요","copyNote":"앱이 열리지 않으면 개인 링크 복사를 누르고 메시지에 붙여넣으세요.","chTitle":"두 명의 댄서. 세 개의 거울.","chText":"음악이 끝나기 전에 카메라맨을 찾을 수 있나요?","chBtn":"Facebook에서 댄스 보기","close":"내 카드 닫기","helpTitle":"링크가 열렸나요?","helpSocial":"카드 링크를 복사해 메시지나 게시물에 붙여넣으세요.","helpOther":"이 링크를 복사해 Safari나 Chrome에 붙여넣으세요.","helpCopied":"링크가 복사되었어요. 이제 붙여넣을 수 있어요.","helpTap":"링크 복사를 누르거나 주소를 길게 누르세요.","copyLink":"링크 복사","copyCard":"카드 링크 복사","shareLink":"링크 공유…","newTab":"새 탭에서 열기","backCard":"내 카드로 돌아가기","linkAria":"복사할 링크","prevToast":"미리보기예요!","copiedToast":"✓ 개인 카드 링크가 복사되었어요!","opening":"{host} 여는 중…","shareLine":"당신을 위한 크리스마스 음악이에요. 여기에서 카드를 열어 보세요:","shareTitle":"음악 크리스마스 카드","langAria":"언어","langTitle":"언어 선택","sub":"The Nickeltones 구독하기","again":"다른 사람에게도 보내기","back":"{name}님에게 카드 답장하기","ny":"새해 복 많이 받으세요!","msgLabel":"나만의 한마디 (선택 사항, 링크를 가진 사람은 누구나 읽을 수 있어요)","msgPh":"마음을 담은 몇 마디","restTitle":"이 카드는 다음 크리스마스까지 쉬고 있어요","restText":"들어 주셔서 감사합니다. 음악은 YouTube에서 계속 기다리고 있어요."},"name":"한국어","dir":"ltr"},"id":{"s":{"title":"Kartu Natal Musikal dari The Nickeltones","larger":"Teks besar","standard":"Teks standar","seal":"Buka kartu Anda dengan segel lilin","cover":"Selamat Natal!","envTo":"Kartu musikal untuk {to}","envYou":"Kartu musikal untuk Anda","from":"Dari {from}","open":"Buka & Putar Musik","hint":"Besarkan volume suara","greetTo":"Selamat Natal, {to}!","greet":"Selamat Natal!","sign":"Dengan penuh kasih, {from}","jump":"Kirim kartu ke seseorang","jumpSend":"Kirim kartu saya","jukebox":"Jukebox Natal","musicHint":"Jika musik tidak mulai, ketuk tombol putar pada video.","player":"Pemutar Video Natal The Nickeltones","watch":"Tonton di YouTube","openPl":"Buka Daftar Putar di YouTube","sel":"Dipilih","play":"Putar","fullPl":"Daftar Putar Natal Lengkap","plBtn":"Daftar Putar Lengkap di YouTube","ytm":"Album di YouTube Music","notOpen":"Tautan tidak terbuka?","getSel":"Ambil tautan lagu terpilih","getPl":"Ambil tautan daftar putar","getAl":"Ambil tautan album","whoSmile":"Siapa yang membuat Anda tersenyum tahun ini?","sendSong":"Kirimkan sebuah lagu Natal untuknya.","to":"Untuk","fromL":"Dari","phTo":"Ibu, Ayah, atau teman","phFrom":"Nama Anda","chooseWish":"Pilih ucapan Natal","o_home":"Harapan hangat","o_family":"Untuk keluarga","o_friend":"Untuk teman","o_miss":"Merindukanmu","o_love":"Untuk kekasihku","w_home":"Semoga ada tawa di dapur Anda, musik di ruang tamu, dan seseorang yang Anda cintai untuk diajak berdansa.","w_family":"Dari semua hadiah di bawah pohon, yang paling saya sukai adalah waktu yang kita habiskan bersama. Saya sangat bersyukur kita adalah keluarga.","w_friend":"Beberapa lagu mengingatkan saya pada masa-masa indah. Lagu ini membuat saya teringat pada Anda. Saya sangat bersyukur kita bersahabat.","w_miss":"Andai malam ini kita bisa duduk bersama di dekat pohon Natal. Sampai saat itu, ini sedikit musik dan pelukan dari saya.","w_love":"Jika saya boleh memilih hadiah Natal apa pun, saya ingin satu lagi dansa pelan bersamamu dalam cahaya pohon Natal.","namesNote":"Nama bersifat opsional. Siapa pun yang memiliki tautan dapat melihatnya.","preview":"Pratinjau Kartu Saya","pressHold":"Tekan dan tahan tautan, lalu pilih Salin.","nativeSend":"Kirim lewat Pesan atau Email","wa":"Bagikan di WhatsApp","fb":"Bagikan di Facebook","copy":"Salin Tautan Pribadi","copied":"✓ Tautan disalin! Sekarang tempel di pesan","copyNote":"Jika aplikasi tidak terbuka, ketuk Salin Tautan Pribadi lalu tempel di pesan Anda.","chTitle":"Dua penari. Tiga cermin.","chText":"Bisakah Anda menemukan juru kamera sebelum musik berhenti?","chBtn":"Tonton Tarian di Facebook","close":"Tutup Kartu Saya","helpTitle":"Apakah tautan terbuka?","helpSocial":"Salin tautan kartu dan tempel di pesan atau unggahan Anda.","helpOther":"Salin tautan ini dan tempel di Safari atau Chrome.","helpCopied":"Tautan disalin. Sekarang Anda bisa menempelkannya.","helpTap":"Ketuk Salin Tautan atau tekan dan tahan alamatnya.","copyLink":"Salin Tautan","copyCard":"Salin Tautan Kartu","shareLink":"Bagikan Tautan…","newTab":"Buka di Tab Baru","backCard":"Kembali ke Kartu Saya","linkAria":"Tautan untuk disalin","prevToast":"Ini pratinjau Anda!","copiedToast":"✓ Tautan kartu pribadi disalin!","opening":"Membuka {host}…","shareLine":"Sedikit musik Natal untuk Anda. Buka kartu Anda di sini:","shareTitle":"Kartu Natal Musikal","langAria":"Bahasa","langTitle":"Pilih bahasa Anda","sub":"Berlangganan The Nickeltones","again":"Kirim ke orang lain","back":"Kirim balasan ke {name}","ny":"Selamat Tahun Baru!","msgLabel":"Kata-kata Anda sendiri (opsional, siapa pun yang punya tautan dapat membacanya)","msgPh":"Beberapa kata dari hati","restTitle":"Kartu ini beristirahat hingga Natal berikutnya","restText":"Terima kasih sudah mendengarkan. Musiknya masih menunggu Anda di YouTube."},"name":"Bahasa Indonesia","dir":"ltr"}};
+    const LANG_ORDER = ["en", "es", "de", "fr", "ja", "pt", "ro", "ru", "uk", "it", "nl", "pl", "tr", "ar", "hi", "zh", "ko", "id"];
+    const CLOSE_AT = Date.parse("2027-01-07T22:00:00Z"); // 8 Jan 2027 00:00 Romania time
+    const NOLATIN = ["ar","hi","zh","ja","ko"];
+    const wishes = {home:1,family:1,friend:1,miss:1,love:1};
+    let lang = "en";
+    let sentMode = false;
+    function t(k, v) {
+      const d = LANGS[lang] || LANGS.en;
+      let str = d.s[k] !== undefined ? d.s[k] : (LANGS.en.s[k] !== undefined ? LANGS.en.s[k] : k);
+      if (v) str = str.replace(/\{(\w+)\}/g, function (m, n) { return v[n] !== undefined ? (d.dir === "rtl" ? "\u2068" + v[n] + "\u2069" : v[n]) : m; });
+      return str;
+    }
+    function matchLang(c) {
+      c = String(c || "").toLowerCase();
+      if (c.indexOf("zh") === 0) return "zh";
+      const b = c.split(/[-_]/)[0];
+      if (b === "in") return "id";
+      return Object.prototype.hasOwnProperty.call(LANGS, b) ? b : null;
+    }
+    function pickLang() {
+      try {
+        const q = new URLSearchParams(window.location.search).get("lang");
+        const m = q && matchLang(q);
+        if (m) return m;
+      } catch (e) {}
+      try {
+        const sv = localStorage.getItem("tn-lang");
+        if (sv && Object.prototype.hasOwnProperty.call(LANGS, sv)) return sv;
+      } catch (e) {}
+      const list = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || "en"];
+      for (let i = 0; i < list.length; i++) {
+        const m = matchLang(list[i]);
+        if (m) return m;
+      }
+      return "en";
+    }
+    const greeting = document.getElementById("greeting");
+    let choice = "home";
+    let currentTo = "";
+    let currentFrom = "";
+    let currentMsg = "";
+    let activeTrackIndex = 0;
+    let toastTimer = null;
+
+    function cleanName(raw) {
+      if (!raw) return "";
+      return Array.from(String(raw).replace(/\s+/g, " ").trim()).slice(0,40).join("").replace(/[\uD800-\uDFFF]/gu,"");
+    }
+
+    function cleanMsg(raw) {
+      if (!raw) return "";
+      return Array.from(String(raw).replace(/\s+/g, " ").trim()).slice(0,140).join("").replace(/[\uD800-\uDFFF]/gu,"");
+    }
+    function newYearTime() {
+      const d = new Date();
+      return (d.getMonth() === 11 && d.getDate() >= 26) || d.getMonth() === 0;
+    }
+    function msgText(k) {
+      return t("w_" + k) + (newYearTime() ? " " + t("ny") : "");
+    }
+    function offerAgain() {
+      const b = document.getElementById("again-btn");
+      if (b) b.hidden = false;
+    }
+    function showRest() {
+      document.getElementById("envelope-view").style.display = "none";
+      document.getElementById("card-view").style.display = "none";
+      document.getElementById("rest-view").hidden = false;
+    }
+
+    function readUrlParams() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const wish = params.get("wish");
+        if (Object.prototype.hasOwnProperty.call(wishes,wish)) choice = wish;
+        greeting.value=choice;
+        currentTo = cleanName(params.get("to"));
+        currentFrom = cleanName(params.get("from"));
+        currentMsg = cleanMsg(params.get("msg"));
+      } catch (e) {
+        currentTo = "";
+        currentFrom = "";
+        currentMsg = "";
+      }
+    }
+
+    function buildPersonalUrl(toVal, fromVal, msgVal) {
+      const cleanTo = cleanName(toVal);
+      const cleanFrom = cleanName(fromVal);
+      try {
+        const base = window.location.href.split("?")[0].split("#")[0];
+        const params = new URLSearchParams();
+        params.set("v","4");
+        params.set("lang",lang);
+        if(greeting.value!=="home") params.set("wish",greeting.value);
+        if (cleanTo) params.set("to", cleanTo);
+        if (cleanFrom) params.set("from", cleanFrom);
+        const cleanM = cleanMsg(msgVal);
+        if (cleanM) params.set("msg", cleanM);
+        const qs = params.toString();
+        return qs ? base + "?" + qs : base;
+      } catch (e) {
+        return window.location.href || "";
+      }
+    }
+
+
+    function goSend() {
+      document.getElementById("send-title").focus({preventScroll:true});
+      document.getElementById("send").scrollIntoView({block:"start"});
+    }
+    function renderGreetings() {
+      document.getElementById("env-title").textContent=currentTo?t("envTo",{to:currentTo}):t("envYou");
+      document.getElementById("env-from").textContent=t("from",{from:currentFrom||CARD_CONFIG.brandName});
+      document.getElementById("card-headline").textContent=currentTo?t("greetTo",{to:currentTo}):t("greet");
+      document.getElementById("card-message").textContent=msgText(choice);
+      const note = document.getElementById("card-note");
+      note.textContent = currentMsg;
+      note.hidden = !currentMsg;
+      const back = document.getElementById("back-btn");
+      back.hidden = !(currentFrom && !sentMode);
+      document.getElementById("back-label").textContent = currentFrom ? t("back",{name:currentFrom}) : "";
+      document.getElementById("jump-label").textContent=sentMode?t("jumpSend"):t("jump");
+      document.getElementById("card-signature").textContent=t("sign",{from:currentFrom||CARD_CONFIG.brandName});
+    }
+    function updateShareControls() {
+      const inputTo = document.getElementById("input-to");
+      const inputFrom = document.getElementById("input-from");
+      const previewEl = document.getElementById("live-preview-text");
+      const waLink = document.getElementById("share-wa");
+      const fbLink = document.getElementById("share-fb");
+
+      const toVal = cleanName(inputTo.value);
+      const fromVal = cleanName(inputFrom.value);
+      const msgVal = cleanMsg(document.getElementById("input-msg").value);
+
+      const greetingPart = toVal ? t("greetTo",{to:toVal}) : t("greet");
+
+      previewEl.textContent = greetingPart + "\n" + msgText(greeting.value) + (msgVal ? "\n“" + msgVal + "”" : "") + "\n" + t("sign",{from:fromVal||CARD_CONFIG.brandName});
+
+      const shareUrl = buildPersonalUrl(toVal, fromVal, msgVal);
+      document.getElementById("manual-link").value = shareUrl;
+      const waText =
+        (toVal ? t("greetTo",{to:toVal}) : t("greet")) + " " +
+        t("shareLine") + " " +
+        shareUrl;
+
+      waLink.href = "https://api.whatsapp.com/send?text=" + encodeURIComponent(waText);
+      fbLink.href =
+        "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(shareUrl);
+    }
+
+    function getEmbedUrl(track, autoplay) {
+      const auto = autoplay ? "1" : "0";
+      if (track.type === "playlist") {
+        return (
+          "https://www.youtube.com/embed/videoseries?list=" +
+          encodeURIComponent(track.playlistId) +
+          "&autoplay=" +
+          auto +
+          "&rel=0&playsinline=1"
+        );
+      }
+      const startPart = track.startSeconds ? "&start=" + Number(track.startSeconds) : "";
+      return (
+        "https://www.youtube.com/embed/" +
+        encodeURIComponent(track.youtubeId) +
+        "?autoplay=" +
+        auto +
+        "&rel=0&playsinline=1" +
+        startPart
+      );
+    }
+
+    function trackTitle(track) {
+      return track.type === "playlist" ? t("fullPl") : track.title;
+    }
+    function labelTrack() {
+      const track = CARD_CONFIG.tracks[activeTrackIndex];
+      document.getElementById("now-playing-title").textContent = trackTitle(track);
+      document.getElementById("yt-direct-link").textContent = track.type === "playlist" ? t("openPl") : t("watch");
+      document.getElementById("yt-player").title = t("player");
+      document.querySelectorAll(".track-btn").forEach(function (btn, idx) {
+        const pill = btn.querySelector(".track-pill");
+        const on = idx === activeTrackIndex;
+        btn.classList.toggle("is-active", on);
+        btn.setAttribute("aria-pressed", on ? "true" : "false");
+        if (pill) pill.textContent = on ? t("sel") : t("play");
+      });
+    }
+
+    function selectTrack(index, autoplay) {
+      if (index < 0 || index >= CARD_CONFIG.tracks.length) return;
+      activeTrackIndex = index;
+      const track = CARD_CONFIG.tracks[index];
+
+      const iframe = document.getElementById("yt-player");
+      const titleEl = document.getElementById("now-playing-title");
+      const directLink = document.getElementById("yt-direct-link");
+
+      const nextFrame = iframe.cloneNode(false);
+      nextFrame.src = getEmbedUrl(track, autoplay);
+      iframe.replaceWith(nextFrame);
+      directLink.href = track.watchUrl;
+
+      labelTrack();
+    }
+
+    function renderTrackButtons() {
+      const list = document.getElementById("track-list");
+      list.textContent = "";
+
+      CARD_CONFIG.tracks.forEach(function (track, idx) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "track-btn" + (idx === activeTrackIndex ? " is-active" : "");
+        btn.setAttribute("aria-pressed", idx === activeTrackIndex ? "true" : "false");
+
+        const codeSpan = document.createElement("span");
+        codeSpan.className = "track-code";
+        codeSpan.textContent = track.code;
+
+        const infoSpan = document.createElement("span");
+        infoSpan.className = "track-info";
+
+        const titleSpan = document.createElement("span");
+        titleSpan.className = "track-title";
+        titleSpan.textContent = trackTitle(track);
+
+
+
+        infoSpan.appendChild(titleSpan);
+
+
+        const pillSpan = document.createElement("span");
+        pillSpan.className = "track-pill";
+        pillSpan.textContent = idx === activeTrackIndex ? t("sel") : t("play");
+
+        btn.appendChild(codeSpan);
+        btn.appendChild(infoSpan);
+        btn.appendChild(pillSpan);
+
+        btn.addEventListener("click", function () {
+          selectTrack(idx, true);
+          document.querySelector(".now-playing-bar").scrollIntoView({block:"start"});
+        });
+
+        list.appendChild(btn);
+      });
+    }
+
+    function triggerGoldSparks(ev) {
+      const layer = document.getElementById("spark-layer");
+      if (!layer) return;
+
+      const originX = ev && ev.clientX ? ev.clientX : window.innerWidth / 2;
+      const originY = ev && ev.clientY ? ev.clientY : window.innerHeight / 2;
+      const colors = ["#f8e29b", "#cfa042", "#ffffff", "#e55464", "#ffd966"];
+
+      for (let i = 0; i < 28; i++) {
+        const dot = document.createElement("span");
+        dot.className = "spark";
+        const angle = (Math.PI * 2 * i) / 28 + (Math.random() - 0.5) * 0.35;
+        const dist = 60 + Math.random() * 140;
+        const dx = Math.cos(angle) * dist;
+        const dy = Math.sin(angle) * dist - 20;
+        const size = 6 + Math.random() * 7;
+
+        dot.style.left = originX + "px";
+        dot.style.top = originY + "px";
+        dot.style.width = size + "px";
+        dot.style.height = size + "px";
+        dot.style.background = colors[i % colors.length];
+        dot.style.setProperty("--dx", dx.toFixed(1) + "px");
+        dot.style.setProperty("--dy", dy.toFixed(1) + "px");
+
+        layer.appendChild(dot);
+        setTimeout(function () {
+          if (dot.parentNode) dot.parentNode.removeChild(dot);
+        }, 1250);
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.add("show");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () {
+        toast.classList.remove("show");
+      }, 2800);
+    }
+
+    window.openCard = function (ev) {
+      try {
+        if (!matchMedia("(prefers-reduced-motion: reduce)").matches) triggerGoldSparks(ev);
+      } catch (e) {}
+
+      const envView = document.getElementById("envelope-view");
+      const cardView = document.getElementById("card-view");
+
+      envView.style.display = "none";
+      cardView.classList.add("is-open");
+      cardView.style.display = "block";
+
+      document.getElementById("card-headline").focus({preventScroll:true});
+      selectTrack(activeTrackIndex, true);
+      try {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } catch (e) {
+        window.scrollTo(0, 0);
+      }
+    };
+
+    window.closeCardToEnvelope = function () {
+      const envView = document.getElementById("envelope-view");
+      const cardView = document.getElementById("card-view");
+      const iframe = document.getElementById("yt-player");
+
+      iframe.src = "about:blank";
+      cardView.classList.remove("is-open");
+      cardView.style.display = "none";
+      envView.style.display = "block";
+      document.querySelector(".open").focus({preventScroll:true});
+
+      try {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } catch (e) {
+        window.scrollTo(0, 0);
+      }
+    };
+
+    window.applyPreviewAbove = function () {
+      const inputTo = document.getElementById("input-to");
+      const inputFrom = document.getElementById("input-from");
+
+      choice=greeting.value;
+      sentMode=true;
+      currentTo = cleanName(inputTo.value);
+      currentFrom = cleanName(inputFrom.value);
+      currentMsg = cleanMsg(document.getElementById("input-msg").value);
+      renderGreetings();
+      updateShareControls();
+
+      try {
+        const updatedUrl = buildPersonalUrl(currentTo, currentFrom, currentMsg);
+        window.history.replaceState({}, "", updatedUrl);
+      } catch (e) {}
+
+      try {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } catch (e) {
+        window.scrollTo(0, 0);
+      }
+
+      showToast(t("prevToast"));
+    };
+
+    window.copyPersonalLink = function () {
+      const inputTo = document.getElementById("input-to");
+      const inputFrom = document.getElementById("input-from");
+      const url = buildPersonalUrl(inputTo.value, inputFrom.value, document.getElementById("input-msg").value);
+
+      function markCopied() {
+        document.getElementById("copy-help").hidden = true;
+        const btn = document.getElementById("share-copy-btn");
+        const label = document.getElementById("share-copy-label");
+        btn.classList.add("is-copied");
+        label.textContent = t("copied");
+        showToast(t("copiedToast"));
+        offerAgain();
+        setTimeout(function () {
+          btn.classList.remove("is-copied");
+          label.textContent = t("copy");
+        }, 3600);
+      }
+
+      document.getElementById("copy-help").hidden = false;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard
+          .writeText(url)
+          .then(markCopied)
+          .catch(function () {
+            fallbackCopy(url, markCopied);
+          });
+      } else {
+        fallbackCopy(url, markCopied);
+      }
+    };
+
+    function showManualLink() {
+      const field = document.getElementById("manual-link");
+      document.getElementById("copy-help").hidden = false;
+      field.focus();
+      field.select();
+      field.scrollIntoView({block:"center"});
+    }
+
+    function fallbackCopy(text, onDone) {
+      try {
+        const area = document.createElement("textarea");
+        area.value = text;
+        area.setAttribute("readonly", "");
+        area.style.position = "fixed";
+        area.style.top = "-9999px";
+        document.body.appendChild(area);
+        area.select();
+        area.setSelectionRange(0, area.value.length);
+        const copied = document.execCommand("copy");
+        document.body.removeChild(area);
+        if(!copied) throw Error();
+        onDone();
+      } catch (e) {
+        showManualLink();
+      }
+    }
+
+    /* Subtle Snowfall */
+    function initSnow() {
+      const canvas = document.getElementById("snow-canvas");
+      if (!canvas || !canvas.getContext) return;
+      const ctx = canvas.getContext("2d");
+      let w = 0;
+      let h = 0;
+      const flakes = [];
+      const count = 48;
+
+      function resize() {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      }
+
+      resize();
+      window.addEventListener("resize", resize);
+
+      for (let i = 0; i < count; i++) {
+        flakes.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: 1.2 + Math.random() * 2.6,
+          vy: 0.4 + Math.random() * 0.85,
+          vx: (Math.random() - 0.5) * 0.4,
+          alpha: 0.25 + Math.random() * 0.5
+        });
+      }
+
+      function tick() {
+        ctx.clearRect(0, 0, w, h);
+        for (let i = 0; i < flakes.length; i++) {
+          const f = flakes[i];
+          f.y += f.vy;
+          f.x += f.vx + Math.sin(f.y * 0.015) * 0.25;
+          if (f.y > h + 6) {
+            f.y = -6;
+            f.x = Math.random() * w;
+          }
+          if (f.x > w + 6) f.x = -6;
+          if (f.x < -6) f.x = w + 6;
+
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = "rgba(255, 250, 238, " + f.alpha + ")";
+          ctx.fill();
+        }
+        requestAnimationFrame(tick);
+      }
+
+      requestAnimationFrame(tick);
+    }
+
+    function installLinkHelp() {
+      const panel = document.getElementById("link-help");
+      const field = document.getElementById("link-address");
+      const status = document.getElementById("link-status");
+      const share = document.getElementById("link-share");
+      const retry = document.getElementById("link-retry");
+      let timeout;
+      let original;
+      function closeHelp() {
+        clearTimeout(timeout);
+        panel.hidden = true;
+        document.querySelector("main").inert=false;
+      }
+      function reveal(link) {
+        const social = link.id === "share-fb" || link.id === "share-wa";
+        original = link;
+        field.value = social ? document.getElementById("manual-link").value : link.href;
+        retry.href = link.href;
+        status.textContent = social ? t("helpSocial") : t("helpOther");
+        document.getElementById("link-copy").textContent = social ? t("copyCard") : t("copyLink");
+        share.hidden = typeof navigator.share !== "function";
+        panel.hidden = false;
+        document.querySelector("main").inert=true;
+        document.getElementById("link-copy").focus({preventScroll:true});
+      }
+      document.querySelectorAll("main a").forEach(link => {
+        link.addEventListener("click", event => {
+          if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+          closeHelp();
+          showToast(t("opening",{host:new URL(link.href).hostname.replace(/^www\./,"")}));
+          timeout = setTimeout(() => {
+            if (!document.hidden) reveal(link);
+          }, 1600);
+        }, true);
+      });
+      document.querySelectorAll("[data-link]").forEach(button => {
+        button.onclick = () => { closeHelp(); reveal(document.getElementById(button.dataset.link)); original = button; };
+      });
+      window.addEventListener("pagehide",closeHelp);
+      document.addEventListener("visibilitychange",()=>{if(document.hidden)closeHelp()});
+      document.getElementById("link-close").onclick = () => {
+        closeHelp();
+        if (original) original.focus({preventScroll:true});
+      };
+      document.addEventListener("keydown",e=>{if(e.key==="Escape")closeHelp()});
+      field.onclick = () => field.select();
+      document.getElementById("link-copy").onclick = async () => {
+        field.focus();
+        field.select();
+        field.setSelectionRange(0,field.value.length);
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) await navigator.clipboard.writeText(field.value);
+          else if (!document.execCommand("copy")) throw Error();
+          status.textContent = t("helpCopied");
+        } catch(e) {status.textContent = t("pressHold")}
+      };
+      share.onclick = async () => {
+        try {await navigator.share({url:field.value})}
+        catch(e) {if(e.name!=="AbortError")status.textContent=t("helpTap")}
+      };
+    }
+
+    function applyLang(code, persist) {
+      if (!Object.prototype.hasOwnProperty.call(LANGS, code)) code = "en";
+      lang = code;
+      const L = LANGS[code], root = document.documentElement;
+      root.lang = code;
+      root.dir = L.dir;
+      root.classList.toggle("nolatin", NOLATIN.indexOf(code) >= 0);
+      document.title = t("title");
+      document.querySelectorAll("[data-i]").forEach(function (e) { e.textContent = t(e.getAttribute("data-i")); });
+      document.querySelectorAll("[data-ia]").forEach(function (e) { e.setAttribute("aria-label", t(e.getAttribute("data-ia"))); });
+      document.querySelectorAll("[data-ip]").forEach(function (e) { e.placeholder = t(e.getAttribute("data-ip")); });
+      const nm = document.getElementById("lang-name");
+      nm.textContent = L.name;
+      nm.lang = code;
+      if (window.refreshSize) window.refreshSize();
+      renderGreetings();
+      renderTrackButtons();
+      labelTrack();
+      updateShareControls();
+      if (persist) {
+        try { localStorage.setItem("tn-lang", code); } catch (e) {}
+        try {
+          const u = new URL(window.location.href);
+          u.searchParams.set("lang", code);
+          history.replaceState(history.state, "", u.toString());
+        } catch (e) {}
+      }
+    }
+
+    function installLangPicker() {
+      const dlg = document.getElementById("lang-dlg");
+      const list = document.getElementById("lang-list");
+      const btn = document.getElementById("lang-btn");
+      function close() {
+        dlg.hidden = true;
+        document.querySelector("main").inert = false;
+        btn.focus({preventScroll:true});
+      }
+      function open() {
+        list.textContent = "";
+        let current = null;
+        LANG_ORDER.forEach(function (code) {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "lang-opt" + (code === lang ? " on" : "");
+          b.lang = code;
+          b.dir = LANGS[code].dir;
+          b.setAttribute("aria-pressed", code === lang ? "true" : "false");
+          b.textContent = (code === lang ? "✓ " : "") + LANGS[code].name;
+          b.addEventListener("click", function () { applyLang(code, true); close(); });
+          list.appendChild(b);
+          if (code === lang) current = b;
+        });
+        dlg.hidden = false;
+        document.querySelector("main").inert = true;
+        (current || list.firstChild).focus({preventScroll:true});
+      }
+      btn.addEventListener("click", open);
+      document.getElementById("lang-close").addEventListener("click", close);
+      dlg.addEventListener("click", function (e) { if (e.target === dlg) close(); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !dlg.hidden) close(); });
+    }
+
+    function initApp() {
+      installLinkHelp();
+      installLangPicker();
+      const larger=document.getElementById("resize");
+      function size(enabled) {
+        document.documentElement.classList.toggle("large",enabled);
+        larger.setAttribute("aria-pressed",String(enabled));
+        larger.querySelector("span").textContent=enabled?t("standard"):t("larger");
+        larger.querySelector("b").textContent=enabled?"A−":"A+";
+      }
+      window.refreshSize=function(){size(document.documentElement.classList.contains("large"))};
+      try{size(localStorage.getItem("tn-large")==="yes")}catch(e){}
+      larger.onclick=()=>{
+        const enabled=!document.documentElement.classList.contains("large");
+        size(enabled);
+        try{localStorage.setItem("tn-large",enabled?"yes":"no")}catch(e){}
+      };
+      greeting.addEventListener("change",updateShareControls);
+
+      readUrlParams();
+      applyLang(pickLang(), false);
+      document.getElementById("btn-yt-playlist").href = CARD_CONFIG.playlistUrl;
+      document.getElementById("btn-yt-music").href = CARD_CONFIG.ytMusicUrl;
+      if (CARD_CONFIG.channelUrl) {
+        const su = CARD_CONFIG.channelUrl + (CARD_CONFIG.channelUrl.indexOf("?") < 0 ? "?" : "&") + "sub_confirmation=1";
+        ["btn-sub","btn-sub2"].forEach(function (id) { const a = document.getElementById(id); a.href = su; a.hidden = false; });
+      }
+
+      const inputTo = document.getElementById("input-to");
+      const inputFrom = document.getElementById("input-from");
+      const inputMsg = document.getElementById("input-msg");
+      const nativeShare = document.getElementById("native-share");
+      if (typeof navigator.share === "function") {
+        nativeShare.hidden = false;
+        nativeShare.onclick = async () => {
+          try {
+            await navigator.share({title:t("shareTitle"),text:(cleanName(inputTo.value)?t("greetTo",{to:cleanName(inputTo.value)}):t("greet"))+" 🎄",url:buildPersonalUrl(inputTo.value,inputFrom.value,document.getElementById("input-msg").value)});
+            offerAgain();
+          } catch(e) { if(e.name !== "AbortError") showManualLink(); }
+        };
+      }
+      inputTo.value = "";
+      inputFrom.value = "";
+      inputMsg.value = "";
+      greeting.value = "home";
+      const restore = history.state && history.state.returnToCard;
+      if (restore) {
+        greeting.value = restore.wish || choice;
+        inputTo.value = restore.to;
+        inputFrom.value = restore.from;
+        inputMsg.value = restore.msg || "";
+        offerAgain();
+        activeTrackIndex = restore.track;
+        document.getElementById("envelope-view").style.display = "none";
+        document.getElementById("card-view").style.display = "block";
+        selectTrack(activeTrackIndex, false);
+        requestAnimationFrame(() => window.scrollTo(0, restore.y));
+      }
+      window.addEventListener("pageshow", () => {
+        if (history.state && history.state.returnToCard) history.replaceState({}, "", location.href);
+        updateShareControls();
+      });
+      document.querySelectorAll("main a").forEach(link => {
+        link.addEventListener("click", () => {
+          updateShareControls();
+          try {
+            history.replaceState({returnToCard:{wish:greeting.value,to:inputTo.value,from:inputFrom.value,msg:document.getElementById("input-msg").value,
+              track:activeTrackIndex,y:window.scrollY}}, "", location.href);
+          } catch(e) {}
+        });
+      });
+
+      inputTo.addEventListener("input", updateShareControls);
+      inputFrom.addEventListener("input", updateShareControls);
+      inputMsg.addEventListener("input", updateShareControls);
+      ["share-wa","share-fb"].forEach(function (id) { document.getElementById(id).addEventListener("click", offerAgain); });
+      document.getElementById("again-btn").addEventListener("click", function () {
+        inputTo.value = "";
+        updateShareControls();
+        this.hidden = true;
+        goSend();
+        setTimeout(function () { inputTo.focus({preventScroll:true}); }, 60);
+      });
+      document.getElementById("back-btn").addEventListener("click", function () {
+        inputTo.value = currentFrom;
+        updateShareControls();
+        goSend();
+        setTimeout(function () { inputFrom.focus({preventScroll:true}); }, 60);
+      });
+
+      renderGreetings();
+      renderTrackButtons();
+      updateShareControls();
+      if (Date.now() >= CLOSE_AT) showRest();
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) initSnow();
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>
+
