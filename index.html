@@ -505,12 +505,7 @@ textarea#input-msg{resize:none;min-height:96px;line-height:1.4}
         const sv = localStorage.getItem("tn-lang");
         if (sv && Object.prototype.hasOwnProperty.call(LANGS, sv)) return sv;
       } catch (e) {}
-      const list = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || "en"];
-      for (let i = 0; i < list.length; i++) {
-        const m = matchLang(list[i]);
-        if (m) return m;
-      }
-      return "en";
+      return "en"; // default is English; other languages only via ?lang= or the language selector
     }
     const greeting = document.getElementById("greeting");
     let choice = "home";
